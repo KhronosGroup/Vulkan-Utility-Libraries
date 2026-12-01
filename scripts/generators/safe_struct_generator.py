@@ -778,11 +778,15 @@ void FreePnextChain(const void *pNext) {
 
             safe_name = self.convertName(struct.name)
             if struct.union:
-                # Unions don't allow multiple members in the initialization list, so just call initialize
+                # Unions don't allow multiple members in the initialization list, so just call initialize.
+                # A union's members are not zero-initialized by the default constructor, so the param
+                # constructor must null-initialize the active pointer member before initialize() runs.
+                # Otherwise initialize() reads/conditionally-deletes an indeterminate pointer (UB).
+                union_init = ''.join(f'{member.name} = nullptr;\n    ' for member in struct.members if member.pointer)
                 out.append(f'''
                     {safe_name}::{safe_name}(const {struct.name}* in_struct{self.custom_construct_params.get(struct.name, '')}, PNextCopyState*)
                     {{
-                        initialize(in_struct);
+                        {union_init}initialize(in_struct);
                     }}
                     ''')
             else:
