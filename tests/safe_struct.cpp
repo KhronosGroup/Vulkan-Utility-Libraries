@@ -82,6 +82,46 @@ TEST(safe_struct, safe_void_pointer_copies) {
     }
 }
 
+TEST(safe_struct, pipeline_cache_initial_data_copies) {
+    // vku::safe_VkPipelineCacheCreateInfo must deep-copy pInitialData (sized by initialDataSize),
+    // not just alias the caller's buffer. Regression test for #343.
+    {
+        std::vector<std::byte> data(16, std::byte{0b10100101});
+
+        VkPipelineCacheCreateInfo info = {};
+        info.initialDataSize = static_cast<size_t>(data.size());
+        info.pInitialData = data.data();
+
+        vku::safe_VkPipelineCacheCreateInfo safe;
+        safe.initialize(&info);
+
+        ASSERT_TRUE(safe.pInitialData != info.pInitialData);
+        ASSERT_TRUE(safe.initialDataSize == info.initialDataSize);
+
+        data.clear();  // Invalidate the source buffer.
+
+        auto copied_bytes = reinterpret_cast<const std::byte*>(safe.pInitialData);
+        ASSERT_TRUE(copied_bytes[15] == std::byte{0b10100101});
+    }
+
+    // Also exercise the copy-construct-from-safe-struct path.
+    {
+        std::vector<std::byte> data(8, std::byte{0b01011010});
+
+        VkPipelineCacheCreateInfo info = {};
+        info.initialDataSize = static_cast<size_t>(data.size());
+        info.pInitialData = data.data();
+
+        vku::safe_VkPipelineCacheCreateInfo safe(&info);
+        ASSERT_TRUE(safe.pInitialData != info.pInitialData);
+
+        data.clear();
+
+        auto copied_bytes = reinterpret_cast<const std::byte*>(safe.pInitialData);
+        ASSERT_TRUE(copied_bytes[7] == std::byte{0b01011010});
+    }
+}
+
 TEST(safe_struct, custom_safe_pnext_copy) {
     // This tests an additional "copy_state" parameter in the SafePNextCopy function that allows "customizing" safe_* struct
     // construction.. This is required for structs such as VkPipelineRenderingCreateInfo (which extend VkGraphicsPipelineCreateInfo)

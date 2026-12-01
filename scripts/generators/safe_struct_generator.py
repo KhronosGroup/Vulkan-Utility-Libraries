@@ -574,6 +574,16 @@ void FreePnextChain(const void *pNext) {
                 if member.pointer and 'PFN_' in member.type:
                     m_shallow_copy = True
 
+                # Members that share a name with a size/count member (e.g. pData/dataSize,
+                # pInitialData/initialDataSize) need a deep copy of the pointed-to buffer instead of
+                # a shallow pointer copy, otherwise the safe struct aliases the source allocation.
+                deep_copy_length = None
+                if member.pointer and not m_shallow_copy and m_type == 'void':
+                    for other_member in struct.members:
+                        if other_member.name.lower() == f'{member.name[1:]}Size'.lower():
+                            deep_copy_length = other_member.name
+                            break
+
                 if member.name == 'pNext':
                     copy_pnext = 'pNext = SafePnextCopy(in_struct->pNext, copy_state);\n'
                     copy_pnext_if = '''
@@ -588,7 +598,26 @@ void FreePnextChain(const void *pNext) {
                     # Ptr types w/o a safe_struct, for non-null case need to allocate new ptr and copy data in
                     if m_type in ['void', 'char']:
                         if member.name != 'pNext':
-                            if m_type == 'char':
+                            if deep_copy_length is not None:
+                                # Deep copy of a void buffer whose length lives in a sibling member
+                                # (e.g. pInitialData / initialDataSize). Without this the safe struct
+                                # just aliases the caller's allocation.
+                                init_list += f'\n    {member.name}(nullptr),'
+                                init_func_txt += f'{member.name} = nullptr;\n'
+                                construct_txt += f'''
+                                    if (in_struct->{member.name} != nullptr && in_struct->{deep_copy_length} > 0) {{
+                                        auto temp = new std::byte[in_struct->{deep_copy_length}];
+                                        std::memcpy(temp, in_struct->{member.name}, in_struct->{deep_copy_length});
+                                        {member.name} = temp;
+                                    }}
+                                    '''
+                                destruct_txt += f'''
+                                    if ({member.name} != nullptr) {{
+                                        auto temp = reinterpret_cast<const std::byte*>({member.name});
+                                        delete [] temp;
+                                    }}
+                                    '''
+                            elif m_type == 'char':
                                 # Create deep copies of strings
                                 if member.length:
                                     copy_strings += f'''
