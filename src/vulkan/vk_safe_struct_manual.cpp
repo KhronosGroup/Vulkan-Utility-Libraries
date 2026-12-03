@@ -29,12 +29,34 @@ struct ASGeomKHRExtraData {
     uint32_t primitiveCount;
 };
 
-vku::concurrent::unordered_map<const safe_VkAccelerationStructureGeometryKHR*, ASGeomKHRExtraData*, 4>&
-GetAccelStructGeomHostAllocMap() {
-    static vku::concurrent::unordered_map<const safe_VkAccelerationStructureGeometryKHR*, ASGeomKHRExtraData*, 4>
-        as_geom_khr_host_alloc;
+using ASGeomKHRHostAllocMap =
+    vku::concurrent::unordered_map<const safe_VkAccelerationStructureGeometryKHR*, ASGeomKHRExtraData*, 4>;
+
+// Safe structs can still be destroyed after our static destructors ran
+// (by another static destructor, or by an app's atexit() handle)
+// So the map is heap allocated, and only freed by ASGeomKHRHostAllocMapCleanup if it is empty.
+// After that, a map that is never freed is used.
+// https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13815
+static bool as_geom_khr_host_alloc_freed = false;
+
+static ASGeomKHRHostAllocMap& GetAccelStructGeomHostAllocMap() {
+    if (as_geom_khr_host_alloc_freed) {
+        static auto& after_exit_host_alloc = *new ASGeomKHRHostAllocMap();
+        return after_exit_host_alloc;
+    }
+    static auto& as_geom_khr_host_alloc = *new ASGeomKHRHostAllocMap();
     return as_geom_khr_host_alloc;
 }
+
+static struct ASGeomKHRHostAllocMapCleanup {
+    ~ASGeomKHRHostAllocMapCleanup() {
+        auto& host_alloc = GetAccelStructGeomHostAllocMap();
+        if (host_alloc.empty()) {
+            delete &host_alloc;
+            as_geom_khr_host_alloc_freed = true;
+        }
+    }
+} as_geom_khr_host_alloc_cleanup;
 
 safe_VkAccelerationStructureGeometryKHR::safe_VkAccelerationStructureGeometryKHR(
     const VkAccelerationStructureGeometryKHR* in_struct, const bool is_host,
