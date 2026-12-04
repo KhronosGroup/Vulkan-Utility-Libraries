@@ -17615,75 +17615,6 @@ void safe_VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV::initialize(
     pNext = SafePnextCopy(copy_src->pNext);
 }
 
-safe_VkPhysicalDeviceCooperativeVectorPropertiesNV::safe_VkPhysicalDeviceCooperativeVectorPropertiesNV(
-    const VkPhysicalDeviceCooperativeVectorPropertiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
-    : sType(in_struct->sType),
-      cooperativeVectorSupportedStages(in_struct->cooperativeVectorSupportedStages),
-      cooperativeVectorTrainingFloat16Accumulation(in_struct->cooperativeVectorTrainingFloat16Accumulation),
-      cooperativeVectorTrainingFloat32Accumulation(in_struct->cooperativeVectorTrainingFloat32Accumulation),
-      maxCooperativeVectorComponents(in_struct->maxCooperativeVectorComponents) {
-    if (copy_pnext) {
-        pNext = SafePnextCopy(in_struct->pNext, copy_state);
-    }
-}
-
-safe_VkPhysicalDeviceCooperativeVectorPropertiesNV::safe_VkPhysicalDeviceCooperativeVectorPropertiesNV()
-    : sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV),
-      pNext(nullptr),
-      cooperativeVectorSupportedStages(),
-      cooperativeVectorTrainingFloat16Accumulation(),
-      cooperativeVectorTrainingFloat32Accumulation(),
-      maxCooperativeVectorComponents() {}
-
-safe_VkPhysicalDeviceCooperativeVectorPropertiesNV::safe_VkPhysicalDeviceCooperativeVectorPropertiesNV(
-    const safe_VkPhysicalDeviceCooperativeVectorPropertiesNV& copy_src) {
-    sType = copy_src.sType;
-    cooperativeVectorSupportedStages = copy_src.cooperativeVectorSupportedStages;
-    cooperativeVectorTrainingFloat16Accumulation = copy_src.cooperativeVectorTrainingFloat16Accumulation;
-    cooperativeVectorTrainingFloat32Accumulation = copy_src.cooperativeVectorTrainingFloat32Accumulation;
-    maxCooperativeVectorComponents = copy_src.maxCooperativeVectorComponents;
-    pNext = SafePnextCopy(copy_src.pNext);
-}
-
-safe_VkPhysicalDeviceCooperativeVectorPropertiesNV& safe_VkPhysicalDeviceCooperativeVectorPropertiesNV::operator=(
-    const safe_VkPhysicalDeviceCooperativeVectorPropertiesNV& copy_src) {
-    if (&copy_src == this) return *this;
-
-    FreePnextChain(pNext);
-
-    sType = copy_src.sType;
-    cooperativeVectorSupportedStages = copy_src.cooperativeVectorSupportedStages;
-    cooperativeVectorTrainingFloat16Accumulation = copy_src.cooperativeVectorTrainingFloat16Accumulation;
-    cooperativeVectorTrainingFloat32Accumulation = copy_src.cooperativeVectorTrainingFloat32Accumulation;
-    maxCooperativeVectorComponents = copy_src.maxCooperativeVectorComponents;
-    pNext = SafePnextCopy(copy_src.pNext);
-
-    return *this;
-}
-
-safe_VkPhysicalDeviceCooperativeVectorPropertiesNV::~safe_VkPhysicalDeviceCooperativeVectorPropertiesNV() { FreePnextChain(pNext); }
-
-void safe_VkPhysicalDeviceCooperativeVectorPropertiesNV::initialize(const VkPhysicalDeviceCooperativeVectorPropertiesNV* in_struct,
-                                                                    [[maybe_unused]] PNextCopyState* copy_state) {
-    FreePnextChain(pNext);
-    sType = in_struct->sType;
-    cooperativeVectorSupportedStages = in_struct->cooperativeVectorSupportedStages;
-    cooperativeVectorTrainingFloat16Accumulation = in_struct->cooperativeVectorTrainingFloat16Accumulation;
-    cooperativeVectorTrainingFloat32Accumulation = in_struct->cooperativeVectorTrainingFloat32Accumulation;
-    maxCooperativeVectorComponents = in_struct->maxCooperativeVectorComponents;
-    pNext = SafePnextCopy(in_struct->pNext, copy_state);
-}
-
-void safe_VkPhysicalDeviceCooperativeVectorPropertiesNV::initialize(
-    const safe_VkPhysicalDeviceCooperativeVectorPropertiesNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
-    sType = copy_src->sType;
-    cooperativeVectorSupportedStages = copy_src->cooperativeVectorSupportedStages;
-    cooperativeVectorTrainingFloat16Accumulation = copy_src->cooperativeVectorTrainingFloat16Accumulation;
-    cooperativeVectorTrainingFloat32Accumulation = copy_src->cooperativeVectorTrainingFloat32Accumulation;
-    maxCooperativeVectorComponents = copy_src->maxCooperativeVectorComponents;
-    pNext = SafePnextCopy(copy_src->pNext);
-}
-
 safe_VkPhysicalDeviceCooperativeVectorFeaturesNV::safe_VkPhysicalDeviceCooperativeVectorFeaturesNV(
     const VkPhysicalDeviceCooperativeVectorFeaturesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
     : sType(in_struct->sType),
@@ -17739,226 +17670,6 @@ void safe_VkPhysicalDeviceCooperativeVectorFeaturesNV::initialize(const safe_VkP
     cooperativeVector = copy_src->cooperativeVector;
     cooperativeVectorTraining = copy_src->cooperativeVectorTraining;
     pNext = SafePnextCopy(copy_src->pNext);
-}
-
-safe_VkCooperativeVectorPropertiesNV::safe_VkCooperativeVectorPropertiesNV(const VkCooperativeVectorPropertiesNV* in_struct,
-                                                                           [[maybe_unused]] PNextCopyState* copy_state,
-                                                                           bool copy_pnext)
-    : sType(in_struct->sType),
-      inputType(in_struct->inputType),
-      inputInterpretation(in_struct->inputInterpretation),
-      matrixInterpretation(in_struct->matrixInterpretation),
-      biasInterpretation(in_struct->biasInterpretation),
-      resultType(in_struct->resultType),
-      transpose(in_struct->transpose) {
-    if (copy_pnext) {
-        pNext = SafePnextCopy(in_struct->pNext, copy_state);
-    }
-}
-
-safe_VkCooperativeVectorPropertiesNV::safe_VkCooperativeVectorPropertiesNV()
-    : sType(VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV),
-      pNext(nullptr),
-      inputType(),
-      inputInterpretation(),
-      matrixInterpretation(),
-      biasInterpretation(),
-      resultType(),
-      transpose() {}
-
-safe_VkCooperativeVectorPropertiesNV::safe_VkCooperativeVectorPropertiesNV(const safe_VkCooperativeVectorPropertiesNV& copy_src) {
-    sType = copy_src.sType;
-    inputType = copy_src.inputType;
-    inputInterpretation = copy_src.inputInterpretation;
-    matrixInterpretation = copy_src.matrixInterpretation;
-    biasInterpretation = copy_src.biasInterpretation;
-    resultType = copy_src.resultType;
-    transpose = copy_src.transpose;
-    pNext = SafePnextCopy(copy_src.pNext);
-}
-
-safe_VkCooperativeVectorPropertiesNV& safe_VkCooperativeVectorPropertiesNV::operator=(
-    const safe_VkCooperativeVectorPropertiesNV& copy_src) {
-    if (&copy_src == this) return *this;
-
-    FreePnextChain(pNext);
-
-    sType = copy_src.sType;
-    inputType = copy_src.inputType;
-    inputInterpretation = copy_src.inputInterpretation;
-    matrixInterpretation = copy_src.matrixInterpretation;
-    biasInterpretation = copy_src.biasInterpretation;
-    resultType = copy_src.resultType;
-    transpose = copy_src.transpose;
-    pNext = SafePnextCopy(copy_src.pNext);
-
-    return *this;
-}
-
-safe_VkCooperativeVectorPropertiesNV::~safe_VkCooperativeVectorPropertiesNV() { FreePnextChain(pNext); }
-
-void safe_VkCooperativeVectorPropertiesNV::initialize(const VkCooperativeVectorPropertiesNV* in_struct,
-                                                      [[maybe_unused]] PNextCopyState* copy_state) {
-    FreePnextChain(pNext);
-    sType = in_struct->sType;
-    inputType = in_struct->inputType;
-    inputInterpretation = in_struct->inputInterpretation;
-    matrixInterpretation = in_struct->matrixInterpretation;
-    biasInterpretation = in_struct->biasInterpretation;
-    resultType = in_struct->resultType;
-    transpose = in_struct->transpose;
-    pNext = SafePnextCopy(in_struct->pNext, copy_state);
-}
-
-void safe_VkCooperativeVectorPropertiesNV::initialize(const safe_VkCooperativeVectorPropertiesNV* copy_src,
-                                                      [[maybe_unused]] PNextCopyState* copy_state) {
-    sType = copy_src->sType;
-    inputType = copy_src->inputType;
-    inputInterpretation = copy_src->inputInterpretation;
-    matrixInterpretation = copy_src->matrixInterpretation;
-    biasInterpretation = copy_src->biasInterpretation;
-    resultType = copy_src->resultType;
-    transpose = copy_src->transpose;
-    pNext = SafePnextCopy(copy_src->pNext);
-}
-
-safe_VkConvertCooperativeVectorMatrixInfoNV::safe_VkConvertCooperativeVectorMatrixInfoNV(
-    const VkConvertCooperativeVectorMatrixInfoNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
-    : sType(in_struct->sType),
-      srcSize(in_struct->srcSize),
-      srcData(&in_struct->srcData),
-      pDstSize(nullptr),
-      dstData(&in_struct->dstData),
-      srcComponentType(in_struct->srcComponentType),
-      dstComponentType(in_struct->dstComponentType),
-      numRows(in_struct->numRows),
-      numColumns(in_struct->numColumns),
-      srcLayout(in_struct->srcLayout),
-      srcStride(in_struct->srcStride),
-      dstLayout(in_struct->dstLayout),
-      dstStride(in_struct->dstStride) {
-    if (copy_pnext) {
-        pNext = SafePnextCopy(in_struct->pNext, copy_state);
-    }
-    if (in_struct->pDstSize) {
-        pDstSize = new size_t(*in_struct->pDstSize);
-    }
-}
-
-safe_VkConvertCooperativeVectorMatrixInfoNV::safe_VkConvertCooperativeVectorMatrixInfoNV()
-    : sType(VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV),
-      pNext(nullptr),
-      srcSize(),
-      pDstSize(nullptr),
-      srcComponentType(),
-      dstComponentType(),
-      numRows(),
-      numColumns(),
-      srcLayout(),
-      srcStride(),
-      dstLayout(),
-      dstStride() {}
-
-safe_VkConvertCooperativeVectorMatrixInfoNV::safe_VkConvertCooperativeVectorMatrixInfoNV(
-    const safe_VkConvertCooperativeVectorMatrixInfoNV& copy_src) {
-    sType = copy_src.sType;
-    srcSize = copy_src.srcSize;
-    srcData.initialize(&copy_src.srcData);
-    pDstSize = nullptr;
-    dstData.initialize(&copy_src.dstData);
-    srcComponentType = copy_src.srcComponentType;
-    dstComponentType = copy_src.dstComponentType;
-    numRows = copy_src.numRows;
-    numColumns = copy_src.numColumns;
-    srcLayout = copy_src.srcLayout;
-    srcStride = copy_src.srcStride;
-    dstLayout = copy_src.dstLayout;
-    dstStride = copy_src.dstStride;
-    pNext = SafePnextCopy(copy_src.pNext);
-
-    if (copy_src.pDstSize) {
-        pDstSize = new size_t(*copy_src.pDstSize);
-    }
-}
-
-safe_VkConvertCooperativeVectorMatrixInfoNV& safe_VkConvertCooperativeVectorMatrixInfoNV::operator=(
-    const safe_VkConvertCooperativeVectorMatrixInfoNV& copy_src) {
-    if (&copy_src == this) return *this;
-
-    if (pDstSize) delete pDstSize;
-    FreePnextChain(pNext);
-
-    sType = copy_src.sType;
-    srcSize = copy_src.srcSize;
-    srcData.initialize(&copy_src.srcData);
-    pDstSize = nullptr;
-    dstData.initialize(&copy_src.dstData);
-    srcComponentType = copy_src.srcComponentType;
-    dstComponentType = copy_src.dstComponentType;
-    numRows = copy_src.numRows;
-    numColumns = copy_src.numColumns;
-    srcLayout = copy_src.srcLayout;
-    srcStride = copy_src.srcStride;
-    dstLayout = copy_src.dstLayout;
-    dstStride = copy_src.dstStride;
-    pNext = SafePnextCopy(copy_src.pNext);
-
-    if (copy_src.pDstSize) {
-        pDstSize = new size_t(*copy_src.pDstSize);
-    }
-
-    return *this;
-}
-
-safe_VkConvertCooperativeVectorMatrixInfoNV::~safe_VkConvertCooperativeVectorMatrixInfoNV() {
-    if (pDstSize) delete pDstSize;
-    FreePnextChain(pNext);
-}
-
-void safe_VkConvertCooperativeVectorMatrixInfoNV::initialize(const VkConvertCooperativeVectorMatrixInfoNV* in_struct,
-                                                             [[maybe_unused]] PNextCopyState* copy_state) {
-    if (pDstSize) delete pDstSize;
-    FreePnextChain(pNext);
-    sType = in_struct->sType;
-    srcSize = in_struct->srcSize;
-    srcData.initialize(&in_struct->srcData);
-    pDstSize = nullptr;
-    dstData.initialize(&in_struct->dstData);
-    srcComponentType = in_struct->srcComponentType;
-    dstComponentType = in_struct->dstComponentType;
-    numRows = in_struct->numRows;
-    numColumns = in_struct->numColumns;
-    srcLayout = in_struct->srcLayout;
-    srcStride = in_struct->srcStride;
-    dstLayout = in_struct->dstLayout;
-    dstStride = in_struct->dstStride;
-    pNext = SafePnextCopy(in_struct->pNext, copy_state);
-
-    if (in_struct->pDstSize) {
-        pDstSize = new size_t(*in_struct->pDstSize);
-    }
-}
-
-void safe_VkConvertCooperativeVectorMatrixInfoNV::initialize(const safe_VkConvertCooperativeVectorMatrixInfoNV* copy_src,
-                                                             [[maybe_unused]] PNextCopyState* copy_state) {
-    sType = copy_src->sType;
-    srcSize = copy_src->srcSize;
-    srcData.initialize(&copy_src->srcData);
-    pDstSize = nullptr;
-    dstData.initialize(&copy_src->dstData);
-    srcComponentType = copy_src->srcComponentType;
-    dstComponentType = copy_src->dstComponentType;
-    numRows = copy_src->numRows;
-    numColumns = copy_src->numColumns;
-    srcLayout = copy_src->srcLayout;
-    srcStride = copy_src->srcStride;
-    dstLayout = copy_src->dstLayout;
-    dstStride = copy_src->dstStride;
-    pNext = SafePnextCopy(copy_src->pNext);
-
-    if (copy_src->pDstSize) {
-        pDstSize = new size_t(*copy_src->pDstSize);
-    }
 }
 
 safe_VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV::safe_VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV(
@@ -26797,6 +26508,117 @@ void safe_VkBufferDeviceAddressAlignmentAllocateInfoVALVE::initialize(
     const safe_VkBufferDeviceAddressAlignmentAllocateInfoVALVE* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
     sType = copy_src->sType;
     alignment = copy_src->alignment;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV::safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(
+    const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType), ycbcrImageMipmaps(in_struct->ycbcrImageMipmaps) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV::safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV()
+    : sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV), pNext(nullptr), ycbcrImageMipmaps() {}
+
+safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV::safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(
+    const safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV& copy_src) {
+    sType = copy_src.sType;
+    ycbcrImageMipmaps = copy_src.ycbcrImageMipmaps;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV& safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV::operator=(
+    const safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    ycbcrImageMipmaps = copy_src.ycbcrImageMipmaps;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV::~safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV() { FreePnextChain(pNext); }
+
+void safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV::initialize(const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* in_struct,
+                                                                  [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    ycbcrImageMipmaps = in_struct->ycbcrImageMipmaps;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV::initialize(const safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* copy_src,
+                                                                  [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    ycbcrImageMipmaps = copy_src->ycbcrImageMipmaps;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkYcbcrImageMipmapsImageFormatPropertiesNV::safe_VkYcbcrImageMipmapsImageFormatPropertiesNV(
+    const VkYcbcrImageMipmapsImageFormatPropertiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType),
+      multiLevelViews(in_struct->multiLevelViews),
+      multiLevelYcbcrConversion(in_struct->multiLevelYcbcrConversion),
+      preciseLevelDimensions(in_struct->preciseLevelDimensions) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkYcbcrImageMipmapsImageFormatPropertiesNV::safe_VkYcbcrImageMipmapsImageFormatPropertiesNV()
+    : sType(VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV),
+      pNext(nullptr),
+      multiLevelViews(),
+      multiLevelYcbcrConversion(),
+      preciseLevelDimensions() {}
+
+safe_VkYcbcrImageMipmapsImageFormatPropertiesNV::safe_VkYcbcrImageMipmapsImageFormatPropertiesNV(
+    const safe_VkYcbcrImageMipmapsImageFormatPropertiesNV& copy_src) {
+    sType = copy_src.sType;
+    multiLevelViews = copy_src.multiLevelViews;
+    multiLevelYcbcrConversion = copy_src.multiLevelYcbcrConversion;
+    preciseLevelDimensions = copy_src.preciseLevelDimensions;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkYcbcrImageMipmapsImageFormatPropertiesNV& safe_VkYcbcrImageMipmapsImageFormatPropertiesNV::operator=(
+    const safe_VkYcbcrImageMipmapsImageFormatPropertiesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    multiLevelViews = copy_src.multiLevelViews;
+    multiLevelYcbcrConversion = copy_src.multiLevelYcbcrConversion;
+    preciseLevelDimensions = copy_src.preciseLevelDimensions;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkYcbcrImageMipmapsImageFormatPropertiesNV::~safe_VkYcbcrImageMipmapsImageFormatPropertiesNV() { FreePnextChain(pNext); }
+
+void safe_VkYcbcrImageMipmapsImageFormatPropertiesNV::initialize(const VkYcbcrImageMipmapsImageFormatPropertiesNV* in_struct,
+                                                                 [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    multiLevelViews = in_struct->multiLevelViews;
+    multiLevelYcbcrConversion = in_struct->multiLevelYcbcrConversion;
+    preciseLevelDimensions = in_struct->preciseLevelDimensions;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkYcbcrImageMipmapsImageFormatPropertiesNV::initialize(const safe_VkYcbcrImageMipmapsImageFormatPropertiesNV* copy_src,
+                                                                 [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    multiLevelViews = copy_src->multiLevelViews;
+    multiLevelYcbcrConversion = copy_src->multiLevelYcbcrConversion;
+    preciseLevelDimensions = copy_src->preciseLevelDimensions;
     pNext = SafePnextCopy(copy_src->pNext);
 }
 
