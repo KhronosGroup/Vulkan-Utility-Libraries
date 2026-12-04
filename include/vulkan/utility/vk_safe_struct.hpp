@@ -7571,63 +7571,6 @@ struct safe_VkPhysicalDeviceShaderBfloat16FeaturesKHR {
         return reinterpret_cast<VkPhysicalDeviceShaderBfloat16FeaturesKHR const*>(this);
     }
 };
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-struct safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR {
-    VkStructureType sType;
-    void* pNext{};
-    VkBool32 constantAlphaColorBlendFactors;
-    VkBool32 events;
-    VkBool32 imageViewFormatReinterpretation;
-    VkBool32 imageViewFormatSwizzle;
-    VkBool32 imageView2DOn3DImage;
-    VkBool32 multisampleArrayImage;
-    VkBool32 mutableComparisonSamplers;
-    VkBool32 pointPolygons;
-    VkBool32 samplerMipLodBias;
-    VkBool32 separateStencilMaskRef;
-    VkBool32 shaderSampleRateInterpolationFunctions;
-    VkBool32 tessellationIsolines;
-    VkBool32 tessellationPointMode;
-    VkBool32 triangleFans;
-    VkBool32 vertexAttributeAccessBeyondStride;
-
-    safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR(const VkPhysicalDevicePortabilitySubsetFeaturesKHR* in_struct,
-                                                      PNextCopyState* copy_state = {}, bool copy_pnext = true);
-    safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR(const safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR& copy_src);
-    safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR& operator=(const safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR& copy_src);
-    safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR();
-    ~safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR();
-    void initialize(const VkPhysicalDevicePortabilitySubsetFeaturesKHR* in_struct, PNextCopyState* copy_state = {});
-    void initialize(const safe_VkPhysicalDevicePortabilitySubsetFeaturesKHR* copy_src, PNextCopyState* copy_state = {});
-    VkPhysicalDevicePortabilitySubsetFeaturesKHR* ptr() {
-        return reinterpret_cast<VkPhysicalDevicePortabilitySubsetFeaturesKHR*>(this);
-    }
-    VkPhysicalDevicePortabilitySubsetFeaturesKHR const* ptr() const {
-        return reinterpret_cast<VkPhysicalDevicePortabilitySubsetFeaturesKHR const*>(this);
-    }
-};
-struct safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR {
-    VkStructureType sType;
-    void* pNext{};
-    uint32_t minVertexInputBindingStrideAlignment;
-
-    safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR(const VkPhysicalDevicePortabilitySubsetPropertiesKHR* in_struct,
-                                                        PNextCopyState* copy_state = {}, bool copy_pnext = true);
-    safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR(const safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR& copy_src);
-    safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR& operator=(
-        const safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR& copy_src);
-    safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR();
-    ~safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR();
-    void initialize(const VkPhysicalDevicePortabilitySubsetPropertiesKHR* in_struct, PNextCopyState* copy_state = {});
-    void initialize(const safe_VkPhysicalDevicePortabilitySubsetPropertiesKHR* copy_src, PNextCopyState* copy_state = {});
-    VkPhysicalDevicePortabilitySubsetPropertiesKHR* ptr() {
-        return reinterpret_cast<VkPhysicalDevicePortabilitySubsetPropertiesKHR*>(this);
-    }
-    VkPhysicalDevicePortabilitySubsetPropertiesKHR const* ptr() const {
-        return reinterpret_cast<VkPhysicalDevicePortabilitySubsetPropertiesKHR const*>(this);
-    }
-};
-#endif  // VK_ENABLE_BETA_EXTENSIONS
 struct safe_VkPhysicalDeviceShaderClockFeaturesKHR {
     VkStructureType sType;
     void* pNext{};
@@ -21617,7 +21560,7 @@ struct safe_VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV {
         return reinterpret_cast<VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV const*>(this);
     }
 };
-struct safe_VkPhysicalDeviceCooperativeVectorPropertiesNV {
+struct safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT {
     VkStructureType sType;
     void* pNext{};
     VkShaderStageFlags cooperativeVectorSupportedStages;
@@ -21625,20 +21568,20 @@ struct safe_VkPhysicalDeviceCooperativeVectorPropertiesNV {
     VkBool32 cooperativeVectorTrainingFloat32Accumulation;
     uint32_t maxCooperativeVectorComponents;
 
-    safe_VkPhysicalDeviceCooperativeVectorPropertiesNV(const VkPhysicalDeviceCooperativeVectorPropertiesNV* in_struct,
-                                                       PNextCopyState* copy_state = {}, bool copy_pnext = true);
-    safe_VkPhysicalDeviceCooperativeVectorPropertiesNV(const safe_VkPhysicalDeviceCooperativeVectorPropertiesNV& copy_src);
-    safe_VkPhysicalDeviceCooperativeVectorPropertiesNV& operator=(
-        const safe_VkPhysicalDeviceCooperativeVectorPropertiesNV& copy_src);
-    safe_VkPhysicalDeviceCooperativeVectorPropertiesNV();
-    ~safe_VkPhysicalDeviceCooperativeVectorPropertiesNV();
-    void initialize(const VkPhysicalDeviceCooperativeVectorPropertiesNV* in_struct, PNextCopyState* copy_state = {});
-    void initialize(const safe_VkPhysicalDeviceCooperativeVectorPropertiesNV* copy_src, PNextCopyState* copy_state = {});
-    VkPhysicalDeviceCooperativeVectorPropertiesNV* ptr() {
-        return reinterpret_cast<VkPhysicalDeviceCooperativeVectorPropertiesNV*>(this);
+    safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT(const VkPhysicalDeviceCooperativeVectorPropertiesEXT* in_struct,
+                                                        PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT(const safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT& copy_src);
+    safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT& operator=(
+        const safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT& copy_src);
+    safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT();
+    ~safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT();
+    void initialize(const VkPhysicalDeviceCooperativeVectorPropertiesEXT* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceCooperativeVectorPropertiesEXT* copy_src, PNextCopyState* copy_state = {});
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceCooperativeVectorPropertiesEXT*>(this);
     }
-    VkPhysicalDeviceCooperativeVectorPropertiesNV const* ptr() const {
-        return reinterpret_cast<VkPhysicalDeviceCooperativeVectorPropertiesNV const*>(this);
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceCooperativeVectorPropertiesEXT const*>(this);
     }
 };
 struct safe_VkPhysicalDeviceCooperativeVectorFeaturesNV {
@@ -21662,7 +21605,7 @@ struct safe_VkPhysicalDeviceCooperativeVectorFeaturesNV {
         return reinterpret_cast<VkPhysicalDeviceCooperativeVectorFeaturesNV const*>(this);
     }
 };
-struct safe_VkCooperativeVectorPropertiesNV {
+struct safe_VkCooperativeVectorPropertiesEXT {
     VkStructureType sType;
     void* pNext{};
     VkComponentTypeKHR inputType;
@@ -21672,18 +21615,18 @@ struct safe_VkCooperativeVectorPropertiesNV {
     VkComponentTypeKHR resultType;
     VkBool32 transpose;
 
-    safe_VkCooperativeVectorPropertiesNV(const VkCooperativeVectorPropertiesNV* in_struct, PNextCopyState* copy_state = {},
-                                         bool copy_pnext = true);
-    safe_VkCooperativeVectorPropertiesNV(const safe_VkCooperativeVectorPropertiesNV& copy_src);
-    safe_VkCooperativeVectorPropertiesNV& operator=(const safe_VkCooperativeVectorPropertiesNV& copy_src);
-    safe_VkCooperativeVectorPropertiesNV();
-    ~safe_VkCooperativeVectorPropertiesNV();
-    void initialize(const VkCooperativeVectorPropertiesNV* in_struct, PNextCopyState* copy_state = {});
-    void initialize(const safe_VkCooperativeVectorPropertiesNV* copy_src, PNextCopyState* copy_state = {});
-    VkCooperativeVectorPropertiesNV* ptr() { return reinterpret_cast<VkCooperativeVectorPropertiesNV*>(this); }
-    VkCooperativeVectorPropertiesNV const* ptr() const { return reinterpret_cast<VkCooperativeVectorPropertiesNV const*>(this); }
+    safe_VkCooperativeVectorPropertiesEXT(const VkCooperativeVectorPropertiesEXT* in_struct, PNextCopyState* copy_state = {},
+                                          bool copy_pnext = true);
+    safe_VkCooperativeVectorPropertiesEXT(const safe_VkCooperativeVectorPropertiesEXT& copy_src);
+    safe_VkCooperativeVectorPropertiesEXT& operator=(const safe_VkCooperativeVectorPropertiesEXT& copy_src);
+    safe_VkCooperativeVectorPropertiesEXT();
+    ~safe_VkCooperativeVectorPropertiesEXT();
+    void initialize(const VkCooperativeVectorPropertiesEXT* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkCooperativeVectorPropertiesEXT* copy_src, PNextCopyState* copy_state = {});
+    VkCooperativeVectorPropertiesEXT* ptr() { return reinterpret_cast<VkCooperativeVectorPropertiesEXT*>(this); }
+    VkCooperativeVectorPropertiesEXT const* ptr() const { return reinterpret_cast<VkCooperativeVectorPropertiesEXT const*>(this); }
 };
-struct safe_VkConvertCooperativeVectorMatrixInfoNV {
+struct safe_VkConvertCooperativeVectorMatrixInfoEXT {
     VkStructureType sType;
     const void* pNext{};
     size_t srcSize;
@@ -21694,22 +21637,22 @@ struct safe_VkConvertCooperativeVectorMatrixInfoNV {
     VkComponentTypeKHR dstComponentType;
     uint32_t numRows;
     uint32_t numColumns;
-    VkCooperativeVectorMatrixLayoutNV srcLayout;
+    VkCooperativeVectorMatrixLayoutEXT srcLayout;
     size_t srcStride;
-    VkCooperativeVectorMatrixLayoutNV dstLayout;
+    VkCooperativeVectorMatrixLayoutEXT dstLayout;
     size_t dstStride;
 
-    safe_VkConvertCooperativeVectorMatrixInfoNV(const VkConvertCooperativeVectorMatrixInfoNV* in_struct,
-                                                PNextCopyState* copy_state = {}, bool copy_pnext = true);
-    safe_VkConvertCooperativeVectorMatrixInfoNV(const safe_VkConvertCooperativeVectorMatrixInfoNV& copy_src);
-    safe_VkConvertCooperativeVectorMatrixInfoNV& operator=(const safe_VkConvertCooperativeVectorMatrixInfoNV& copy_src);
-    safe_VkConvertCooperativeVectorMatrixInfoNV();
-    ~safe_VkConvertCooperativeVectorMatrixInfoNV();
-    void initialize(const VkConvertCooperativeVectorMatrixInfoNV* in_struct, PNextCopyState* copy_state = {});
-    void initialize(const safe_VkConvertCooperativeVectorMatrixInfoNV* copy_src, PNextCopyState* copy_state = {});
-    VkConvertCooperativeVectorMatrixInfoNV* ptr() { return reinterpret_cast<VkConvertCooperativeVectorMatrixInfoNV*>(this); }
-    VkConvertCooperativeVectorMatrixInfoNV const* ptr() const {
-        return reinterpret_cast<VkConvertCooperativeVectorMatrixInfoNV const*>(this);
+    safe_VkConvertCooperativeVectorMatrixInfoEXT(const VkConvertCooperativeVectorMatrixInfoEXT* in_struct,
+                                                 PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkConvertCooperativeVectorMatrixInfoEXT(const safe_VkConvertCooperativeVectorMatrixInfoEXT& copy_src);
+    safe_VkConvertCooperativeVectorMatrixInfoEXT& operator=(const safe_VkConvertCooperativeVectorMatrixInfoEXT& copy_src);
+    safe_VkConvertCooperativeVectorMatrixInfoEXT();
+    ~safe_VkConvertCooperativeVectorMatrixInfoEXT();
+    void initialize(const VkConvertCooperativeVectorMatrixInfoEXT* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkConvertCooperativeVectorMatrixInfoEXT* copy_src, PNextCopyState* copy_state = {});
+    VkConvertCooperativeVectorMatrixInfoEXT* ptr() { return reinterpret_cast<VkConvertCooperativeVectorMatrixInfoEXT*>(this); }
+    VkConvertCooperativeVectorMatrixInfoEXT const* ptr() const {
+        return reinterpret_cast<VkConvertCooperativeVectorMatrixInfoEXT const*>(this);
     }
 };
 struct safe_VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV {
@@ -25561,6 +25504,29 @@ struct safe_VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM {
         return reinterpret_cast<VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM const*>(this);
     }
 };
+struct safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 externalSemaphoreDrmSyncobj;
+
+    safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(
+        const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT* in_struct, PNextCopyState* copy_state = {},
+        bool copy_pnext = true);
+    safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(
+        const safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT& copy_src);
+    safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT& operator=(
+        const safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT& copy_src);
+    safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT();
+    ~safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT();
+    void initialize(const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT* copy_src, PNextCopyState* copy_state = {});
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT*>(this);
+    }
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const*>(this);
+    }
+};
 struct safe_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT {
     VkStructureType sType;
     void* pNext{};
@@ -25666,6 +25632,52 @@ struct safe_VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV {
     }
     VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV const* ptr() const {
         return reinterpret_cast<VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV const*>(this);
+    }
+};
+struct safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 cooperativeVector;
+    VkBool32 cooperativeVectorTraining;
+    VkBool32 cooperativeVectorRobustBufferAccess;
+
+    safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT(const VkPhysicalDeviceCooperativeVectorFeaturesEXT* in_struct,
+                                                      PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT(const safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT& copy_src);
+    safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT& operator=(const safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT& copy_src);
+    safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT();
+    ~safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT();
+    void initialize(const VkPhysicalDeviceCooperativeVectorFeaturesEXT* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceCooperativeVectorFeaturesEXT* copy_src, PNextCopyState* copy_state = {});
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceCooperativeVectorFeaturesEXT*>(this);
+    }
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceCooperativeVectorFeaturesEXT const*>(this);
+    }
+};
+struct safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 shaderEarlyAndLateFragmentTests;
+
+    safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
+        const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT* in_struct, PNextCopyState* copy_state = {},
+        bool copy_pnext = true);
+    safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
+        const safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT& copy_src);
+    safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT& operator=(
+        const safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT& copy_src);
+    safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT();
+    ~safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT();
+    void initialize(const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT* copy_src,
+                    PNextCopyState* copy_state = {});
+    VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT*>(this);
+    }
+    VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const*>(this);
     }
 };
 struct safe_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV {
@@ -25778,6 +25790,48 @@ struct safe_VkBufferDeviceAddressAlignmentAllocateInfoVALVE {
     }
     VkBufferDeviceAddressAlignmentAllocateInfoVALVE const* ptr() const {
         return reinterpret_cast<VkBufferDeviceAddressAlignmentAllocateInfoVALVE const*>(this);
+    }
+};
+struct safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 ycbcrImageMipmaps;
+
+    safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* in_struct,
+                                                     PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(const safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV& copy_src);
+    safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV& operator=(const safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV& copy_src);
+    safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV();
+    ~safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV();
+    void initialize(const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* copy_src, PNextCopyState* copy_state = {});
+    VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(this);
+    }
+    VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const*>(this);
+    }
+};
+struct safe_VkYcbcrImageMipmapsImageFormatPropertiesNV {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 multiLevelViews;
+    VkBool32 multiLevelYcbcrConversion;
+    VkBool32 preciseLevelDimensions;
+
+    safe_VkYcbcrImageMipmapsImageFormatPropertiesNV(const VkYcbcrImageMipmapsImageFormatPropertiesNV* in_struct,
+                                                    PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkYcbcrImageMipmapsImageFormatPropertiesNV(const safe_VkYcbcrImageMipmapsImageFormatPropertiesNV& copy_src);
+    safe_VkYcbcrImageMipmapsImageFormatPropertiesNV& operator=(const safe_VkYcbcrImageMipmapsImageFormatPropertiesNV& copy_src);
+    safe_VkYcbcrImageMipmapsImageFormatPropertiesNV();
+    ~safe_VkYcbcrImageMipmapsImageFormatPropertiesNV();
+    void initialize(const VkYcbcrImageMipmapsImageFormatPropertiesNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkYcbcrImageMipmapsImageFormatPropertiesNV* copy_src, PNextCopyState* copy_state = {});
+    VkYcbcrImageMipmapsImageFormatPropertiesNV* ptr() {
+        return reinterpret_cast<VkYcbcrImageMipmapsImageFormatPropertiesNV*>(this);
+    }
+    VkYcbcrImageMipmapsImageFormatPropertiesNV const* ptr() const {
+        return reinterpret_cast<VkYcbcrImageMipmapsImageFormatPropertiesNV const*>(this);
     }
 };
 struct safe_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
