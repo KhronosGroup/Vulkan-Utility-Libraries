@@ -21,12 +21,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Bool) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     bool pValues = true;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
 
     EXPECT_EQ(true, pValues);
 
@@ -42,7 +43,8 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_BoolWrongType) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -69,12 +71,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_Bool) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<bool> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
 
     EXPECT_EQ(true, values[0]);
     EXPECT_EQ(false, values[1]);
@@ -92,12 +95,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Int32) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::int32_t pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
 
     EXPECT_EQ(76, pValues);
 
@@ -116,12 +120,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_Int32) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<std::int32_t> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
 
     EXPECT_EQ(76, values[0]);
     EXPECT_EQ(82, values[1]);
@@ -139,12 +144,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Uint32) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::uint32_t pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
 
     EXPECT_EQ(76u, pValues);
 
@@ -163,12 +169,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_Uint32) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<std::uint32_t> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
 
     EXPECT_EQ(76u, values[0]);
     EXPECT_EQ(82u, values[1]);
@@ -186,12 +193,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Int64) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::int64_t pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
 
     EXPECT_EQ(76, pValues);
 
@@ -210,12 +218,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_Int64) {
                                                                   settings_size, &settings[0]};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<std::int64_t> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
 
     EXPECT_EQ(76, values[0]);
     EXPECT_EQ(82, values[1]);
@@ -233,12 +242,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Uint64) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::uint64_t pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
 
     EXPECT_EQ(76, pValues);
 
@@ -257,12 +267,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_Uint64) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<std::uint64_t> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
 
     EXPECT_EQ(76, values[0]);
     EXPECT_EQ(82, values[1]);
@@ -280,12 +291,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Float) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     float pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
 
     EXPECT_TRUE(std::abs(pValues - -82.5f) <= 0.0001f);
 
@@ -304,12 +316,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_Float) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<float> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
 
     EXPECT_TRUE(std::abs(values[0] - 76.1f) <= 0.0001f);
     EXPECT_TRUE(std::abs(values[1] - -82.5f) <= 0.0001f);
@@ -327,12 +340,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Double) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     double pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
 
     EXPECT_TRUE(std::abs(pValues - -82.5) <= 0.0001);
 
@@ -351,12 +365,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_Double) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<double> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
 
     EXPECT_TRUE(std::abs(values[0] - 76.1) <= 0.0001);
     EXPECT_TRUE(std::abs(values[1] - -82.5) <= 0.0001);
@@ -374,10 +389,11 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_String) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     std::string pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
     EXPECT_STREQ("VALUE_A", pValues.c_str());
 
     vkuDestroyLayerSettingSet(layerSettingSet, nullptr);
@@ -395,10 +411,11 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Strings) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     std::string pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
     EXPECT_STREQ("VALUE_A,VALUE_B", pValues.c_str());
 
     vkuDestroyLayerSettingSet(layerSettingSet, nullptr);
@@ -416,12 +433,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_String) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<std::string> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
     EXPECT_STREQ("VALUE_A", values[0].c_str());
     EXPECT_STREQ("VALUE_B", values[1].c_str());
     EXPECT_EQ(2, values.size());
@@ -438,12 +456,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValue_Frameset) {
                                                                   &setting};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     VkuFrameset pValues;
-    vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValue(layerSettingSet, "my_setting", pValues));
 
     EXPECT_EQ(76u, pValues.first);
     EXPECT_EQ(100u, pValues.count);
@@ -464,12 +483,13 @@ TEST(test_layer_setting_cpp, vkuGetLayerSettingValues_Frameset) {
                                                                   settings_size, settings};
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
     std::vector<VkuFrameset> values;
-    vkuGetLayerSettingValues(layerSettingSet, "my_setting", values);
+    EXPECT_EQ(VK_SUCCESS, vkuGetLayerSettingValues(layerSettingSet, "my_setting", values));
 
     EXPECT_EQ(76u, values[0].first);
     EXPECT_EQ(100u, values[0].count);
@@ -567,10 +587,12 @@ TEST(test_layer_setting_cpp, vkuGetUnknownSettings_legacy) {
     const std::uint32_t setting_name_count = static_cast<std::uint32_t>(std::size(setting_names));
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     std::vector<const char*> unknown_settings;
-    vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &layer_settings_create_info, unknown_settings);
+    EXPECT_EQ(VK_SUCCESS, vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &layer_settings_create_info,
+                                                unknown_settings));
     EXPECT_EQ(2, unknown_settings.size());
 
     EXPECT_STREQ("bool_value", unknown_settings[0]);
@@ -616,13 +638,15 @@ TEST(test_layer_setting_cpp, vkuGetUnknownSettings) {
     layer_settings_create_info.pSettings = &settings[0];
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_a", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS,
+              vkuCreateLayerSettingSet("VK_LAYER_LUNARG_a", &layer_settings_create_info, nullptr, nullptr, &layerSettingSet));
 
     const char* setting_names[] = {"value_a", "value_c"};
     const std::uint32_t setting_name_count = static_cast<std::uint32_t>(std::size(setting_names));
 
     std::vector<const char*> unknown_settings;
-    vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &layer_settings_create_info, unknown_settings);
+    EXPECT_EQ(VK_SUCCESS, vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &layer_settings_create_info,
+                                                unknown_settings));
     EXPECT_EQ(1, unknown_settings.size());
 
     EXPECT_STREQ("value_b", unknown_settings[0]);

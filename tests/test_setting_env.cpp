@@ -25,7 +25,7 @@ TEST(test_layer_setting_env, EnvVar_TrimNone) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING_A=true,false");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting_a"));
 
@@ -50,7 +50,7 @@ TEST(test_layer_setting_env, EnvVar_TrimVendor) {
     SetEnv("VK_TEST_MY_SETTING_B=true,false");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting_b"));
 
@@ -75,7 +75,7 @@ TEST(test_layer_setting_env, EnvVar_TrimNamespace) {
     SetEnv("VK_MY_SETTING_C=true,false");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting_c"));
 
@@ -100,7 +100,7 @@ TEST(test_layer_setting_env, EnvVar_TrimNamespace_OveriddenPrefix) {
     SetEnv("VK_MY_SETTING_C=true,false");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     // The prefix is overridden but it doesn't affect built-in environment variables
     vkuSetLayerSettingCompatibilityNamespace(layerSettingSet, "POUET");
@@ -128,7 +128,7 @@ TEST(test_layer_setting_env, EnvVar_OveriddenPrefix) {
     SetEnv("VK_POUET_MY_SETTING_C=true,false");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     vkuSetLayerSettingCompatibilityNamespace(layerSettingSet, "POUET");
 
@@ -155,7 +155,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_Bool) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=true,false");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -190,7 +190,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_Int32) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=76,-82");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -225,7 +225,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_Int64) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=76,-82");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -260,7 +260,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_Uint32) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=76,82");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -295,7 +295,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_Uint64) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=76,82");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -330,7 +330,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_Float) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=76.1f,-82.5f");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -364,7 +364,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_Double) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=76.1,-82.5");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -398,7 +398,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_Frameset) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=76-100-10,1-100-1");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 
@@ -438,7 +438,7 @@ TEST(test_layer_setting_env, vkuGetLayerSettingValues_String) {
     SetEnv("VK_LUNARG_TEST_MY_SETTING=VALUE_A,VALUE_B");
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", nullptr, nullptr, nullptr, &layerSettingSet));
 
     EXPECT_TRUE(vkuHasLayerSetting(layerSettingSet, "my_setting"));
 

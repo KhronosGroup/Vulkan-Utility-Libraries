@@ -663,23 +663,24 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     const std::uint32_t setting_name_count = static_cast<std::uint32_t>(std::size(setting_names));
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &create_info, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &create_info, nullptr, nullptr, &layerSettingSet));
 
     uint32_t unknown_settings_count = 0;
-    vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_info, &unknown_settings_count, nullptr);
+    EXPECT_EQ(VK_SUCCESS, vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_info,
+                                                &unknown_settings_count, nullptr));
     EXPECT_EQ(2u, unknown_settings_count);
 
     std::vector<const char*> unknown_settings(unknown_settings_count);
 
     unknown_settings_count = 1;
-    vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_info, &unknown_settings_count,
-                          &unknown_settings[0]);
+    EXPECT_EQ(VK_INCOMPLETE, vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_info,
+                                                   &unknown_settings_count, &unknown_settings[0]));
     EXPECT_EQ(1u, unknown_settings_count);
     EXPECT_STREQ("bool_value", unknown_settings[0]);
 
     unknown_settings_count = 2;
-    vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_info, &unknown_settings_count,
-                          &unknown_settings[0]);
+    EXPECT_EQ(VK_SUCCESS, vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_info,
+                                                &unknown_settings_count, &unknown_settings[0]));
 
     EXPECT_STREQ("bool_value", unknown_settings[0]);
     EXPECT_STREQ("frameset_value", unknown_settings[1]);
@@ -783,23 +784,24 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     const std::uint32_t setting_name_count = static_cast<std::uint32_t>(std::size(setting_names));
 
     VkuLayerSettingSet layerSettingSet = VK_NULL_HANDLE;
-    vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &create_infoA, nullptr, nullptr, &layerSettingSet);
+    EXPECT_EQ(VK_SUCCESS, vkuCreateLayerSettingSet("VK_LAYER_LUNARG_test", &create_infoA, nullptr, nullptr, &layerSettingSet));
 
     uint32_t unknown_settings_count = 0;
-    vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_infoA, &unknown_settings_count, nullptr);
+    EXPECT_EQ(VK_SUCCESS, vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_infoA,
+                                                &unknown_settings_count, nullptr));
     EXPECT_EQ(2u, unknown_settings_count);
 
     std::vector<const char*> unknown_settings(unknown_settings_count);
 
     unknown_settings_count = 1;
-    vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_infoA, &unknown_settings_count,
-                          &unknown_settings[0]);
+    EXPECT_EQ(VK_INCOMPLETE, vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_infoA,
+                                                   &unknown_settings_count, &unknown_settings[0]));
     EXPECT_EQ(1u, unknown_settings_count);
     EXPECT_STREQ("bool_value", unknown_settings[0]);
 
     unknown_settings_count = 2;
-    vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_infoA, &unknown_settings_count,
-                          &unknown_settings[0]);
+    EXPECT_EQ(VK_SUCCESS, vkuGetUnknownSettings(layerSettingSet, setting_name_count, setting_names, &create_infoA,
+                                                &unknown_settings_count, &unknown_settings[0]));
 
     EXPECT_STREQ("bool_value", unknown_settings[0]);
     EXPECT_STREQ("frameset_value", unknown_settings[1]);
