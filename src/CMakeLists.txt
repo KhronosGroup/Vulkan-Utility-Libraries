@@ -57,7 +57,7 @@ elseif(APPLE)
     endif()
 else()
     message(DEBUG "Figure out how to gracefully handle Linux|BSD WSI...")
-    
+
     #option(BUILD_WSI_XCB_SUPPORT "Build XCB WSI support" ON)
     #option(BUILD_WSI_XLIB_SUPPORT "Build Xlib WSI support" ON)
     #option(BUILD_WSI_WAYLAND_SUPPORT "Build Wayland WSI support" ON)
@@ -82,6 +82,10 @@ endif()
 
 option(VUL_WERROR "Treat compiler warnings as errors")
 if (VUL_WERROR)
+
+    # Enable the no discard option in the headers
+    target_compile_definitions(VulkanCompilerConfiguration INTERFACE VKAPI_NODISCARD=[[nodiscard]])
+
     if (MSVC)
         target_compile_options(VulkanCompilerConfiguration INTERFACE /WX)
         target_link_options(VulkanCompilerConfiguration INTERFACE /WX)
