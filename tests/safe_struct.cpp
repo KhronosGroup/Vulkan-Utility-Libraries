@@ -82,6 +82,48 @@ TEST(safe_struct, safe_void_pointer_copies) {
     }
 }
 
+TEST(safe_struct, cache_initial_data_copies) {
+    std::vector<std::byte> data(16, std::byte{0b10100101});
+
+    // vku::safe_VkPipelineCacheCreateInfo, constructor, copy constructor and assignment
+    {
+        VkPipelineCacheCreateInfo info = vku::InitStructHelper();
+        info.initialDataSize = data.size();
+        info.pInitialData = data.data();
+
+        vku::safe_VkPipelineCacheCreateInfo safe(&info);
+        ASSERT_NE(safe.pInitialData, info.pInitialData);
+        ASSERT_EQ(safe.initialDataSize, info.initialDataSize);
+
+        vku::safe_VkPipelineCacheCreateInfo copy(safe);
+        ASSERT_NE(copy.pInitialData, safe.pInitialData);
+
+        vku::safe_VkPipelineCacheCreateInfo assigned;
+        assigned = safe;
+        ASSERT_NE(assigned.pInitialData, safe.pInitialData);
+
+        auto copied_bytes = reinterpret_cast<const std::byte *>(copy.pInitialData);
+        ASSERT_EQ(copied_bytes[15], std::byte{0b10100101});
+        copied_bytes = reinterpret_cast<const std::byte *>(assigned.pInitialData);
+        ASSERT_EQ(copied_bytes[15], std::byte{0b10100101});
+    }
+
+    // vku::safe_VkValidationCacheCreateInfoEXT, initialize
+    {
+        VkValidationCacheCreateInfoEXT info = vku::InitStructHelper();
+        info.initialDataSize = data.size();
+        info.pInitialData = data.data();
+
+        vku::safe_VkValidationCacheCreateInfoEXT safe;
+        safe.initialize(&info);
+        ASSERT_NE(safe.pInitialData, info.pInitialData);
+        ASSERT_EQ(safe.initialDataSize, info.initialDataSize);
+
+        auto copied_bytes = reinterpret_cast<const std::byte *>(safe.pInitialData);
+        ASSERT_EQ(copied_bytes[15], std::byte{0b10100101});
+    }
+}
+
 TEST(safe_struct, custom_safe_pnext_copy) {
     // This tests an additional "copy_state" parameter in the SafePNextCopy function that allows "customizing" safe_* struct
     // construction.. This is required for structs such as VkPipelineRenderingCreateInfo (which extend VkGraphicsPipelineCreateInfo)

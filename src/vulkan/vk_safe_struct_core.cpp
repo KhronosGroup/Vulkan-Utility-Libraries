@@ -2722,12 +2722,14 @@ void safe_VkShaderModuleCreateInfo::initialize(const safe_VkShaderModuleCreateIn
 
 safe_VkPipelineCacheCreateInfo::safe_VkPipelineCacheCreateInfo(const VkPipelineCacheCreateInfo* in_struct,
                                                                [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
-    : sType(in_struct->sType),
-      flags(in_struct->flags),
-      initialDataSize(in_struct->initialDataSize),
-      pInitialData(in_struct->pInitialData) {
+    : sType(in_struct->sType), flags(in_struct->flags), initialDataSize(in_struct->initialDataSize), pInitialData(nullptr) {
     if (copy_pnext) {
         pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+    if (in_struct->pInitialData != nullptr) {
+        auto temp = new std::byte[in_struct->initialDataSize];
+        std::memcpy(temp, in_struct->pInitialData, in_struct->initialDataSize);
+        pInitialData = temp;
     }
 }
 
@@ -2738,34 +2740,63 @@ safe_VkPipelineCacheCreateInfo::safe_VkPipelineCacheCreateInfo(const safe_VkPipe
     sType = copy_src.sType;
     flags = copy_src.flags;
     initialDataSize = copy_src.initialDataSize;
-    pInitialData = copy_src.pInitialData;
     pNext = SafePnextCopy(copy_src.pNext);
+
+    if (copy_src.pInitialData != nullptr) {
+        auto temp = new std::byte[copy_src.initialDataSize];
+        std::memcpy(temp, copy_src.pInitialData, copy_src.initialDataSize);
+        pInitialData = temp;
+    }
 }
 
 safe_VkPipelineCacheCreateInfo& safe_VkPipelineCacheCreateInfo::operator=(const safe_VkPipelineCacheCreateInfo& copy_src) {
     if (&copy_src == this) return *this;
 
+    if (pInitialData != nullptr) {
+        auto temp = reinterpret_cast<const std::byte*>(pInitialData);
+        delete[] temp;
+    }
     FreePnextChain(pNext);
 
     sType = copy_src.sType;
     flags = copy_src.flags;
     initialDataSize = copy_src.initialDataSize;
-    pInitialData = copy_src.pInitialData;
     pNext = SafePnextCopy(copy_src.pNext);
+
+    if (copy_src.pInitialData != nullptr) {
+        auto temp = new std::byte[copy_src.initialDataSize];
+        std::memcpy(temp, copy_src.pInitialData, copy_src.initialDataSize);
+        pInitialData = temp;
+    }
 
     return *this;
 }
 
-safe_VkPipelineCacheCreateInfo::~safe_VkPipelineCacheCreateInfo() { FreePnextChain(pNext); }
+safe_VkPipelineCacheCreateInfo::~safe_VkPipelineCacheCreateInfo() {
+    if (pInitialData != nullptr) {
+        auto temp = reinterpret_cast<const std::byte*>(pInitialData);
+        delete[] temp;
+    }
+    FreePnextChain(pNext);
+}
 
 void safe_VkPipelineCacheCreateInfo::initialize(const VkPipelineCacheCreateInfo* in_struct,
                                                 [[maybe_unused]] PNextCopyState* copy_state) {
+    if (pInitialData != nullptr) {
+        auto temp = reinterpret_cast<const std::byte*>(pInitialData);
+        delete[] temp;
+    }
     FreePnextChain(pNext);
     sType = in_struct->sType;
     flags = in_struct->flags;
     initialDataSize = in_struct->initialDataSize;
-    pInitialData = in_struct->pInitialData;
     pNext = SafePnextCopy(in_struct->pNext, copy_state);
+
+    if (in_struct->pInitialData != nullptr) {
+        auto temp = new std::byte[in_struct->initialDataSize];
+        std::memcpy(temp, in_struct->pInitialData, in_struct->initialDataSize);
+        pInitialData = temp;
+    }
 }
 
 void safe_VkPipelineCacheCreateInfo::initialize(const safe_VkPipelineCacheCreateInfo* copy_src,
@@ -2773,8 +2804,13 @@ void safe_VkPipelineCacheCreateInfo::initialize(const safe_VkPipelineCacheCreate
     sType = copy_src->sType;
     flags = copy_src->flags;
     initialDataSize = copy_src->initialDataSize;
-    pInitialData = copy_src->pInitialData;
     pNext = SafePnextCopy(copy_src->pNext);
+
+    if (copy_src->pInitialData != nullptr) {
+        auto temp = new std::byte[copy_src->initialDataSize];
+        std::memcpy(temp, copy_src->pInitialData, copy_src->initialDataSize);
+        pInitialData = temp;
+    }
 }
 
 safe_VkSpecializationInfo::safe_VkSpecializationInfo(const VkSpecializationInfo* in_struct,

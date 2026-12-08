@@ -614,22 +614,22 @@ void FreePnextChain(const void *pNext) {
                                     copy_strings += f'{member.name} = SafeStringCopy(in_struct->{member.name});\n'
                                     destruct_txt += f'if ({member.name}) delete [] {member.name};\n'
                             else:
-                                # We need a deep copy of pData / dataSize combos
-                                if member.name == 'pData':
+                                # We need a deep copy of pData / dataSize and pInitialData / initialDataSize combos
+                                if member.name in ['pData', 'pInitialData']:
                                     init_list += f'\n    {member.name}(nullptr),'
-                                    construct_txt += '''
-                                        if (in_struct->pData != nullptr) {
-                                            auto temp = new std::byte[in_struct->dataSize];
-                                            std::memcpy(temp, in_struct->pData, in_struct->dataSize);
-                                            pData = temp;
-                                        }
+                                    construct_txt += f'''
+                                        if (in_struct->{member.name} != nullptr) {{
+                                            auto temp = new std::byte[in_struct->{member.length}];
+                                            std::memcpy(temp, in_struct->{member.name}, in_struct->{member.length});
+                                            {member.name} = temp;
+                                        }}
                                         '''
 
-                                    destruct_txt  += '''
-                                        if (pData != nullptr) {
-                                            auto temp = reinterpret_cast<const std::byte*>(pData);
+                                    destruct_txt  += f'''
+                                        if ({member.name} != nullptr) {{
+                                            auto temp = reinterpret_cast<const std::byte*>({member.name});
                                             delete [] temp;
-                                        }
+                                        }}
                                         '''
                                 else:
                                     init_list += f'\n{member.name}(in_struct->{member.name}),'

@@ -5111,12 +5111,14 @@ void safe_VkDrmFormatModifierPropertiesList2EXT::initialize(const safe_VkDrmForm
 safe_VkValidationCacheCreateInfoEXT::safe_VkValidationCacheCreateInfoEXT(const VkValidationCacheCreateInfoEXT* in_struct,
                                                                          [[maybe_unused]] PNextCopyState* copy_state,
                                                                          bool copy_pnext)
-    : sType(in_struct->sType),
-      flags(in_struct->flags),
-      initialDataSize(in_struct->initialDataSize),
-      pInitialData(in_struct->pInitialData) {
+    : sType(in_struct->sType), flags(in_struct->flags), initialDataSize(in_struct->initialDataSize), pInitialData(nullptr) {
     if (copy_pnext) {
         pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+    if (in_struct->pInitialData != nullptr) {
+        auto temp = new std::byte[in_struct->initialDataSize];
+        std::memcpy(temp, in_struct->pInitialData, in_struct->initialDataSize);
+        pInitialData = temp;
     }
 }
 
@@ -5131,35 +5133,64 @@ safe_VkValidationCacheCreateInfoEXT::safe_VkValidationCacheCreateInfoEXT(const s
     sType = copy_src.sType;
     flags = copy_src.flags;
     initialDataSize = copy_src.initialDataSize;
-    pInitialData = copy_src.pInitialData;
     pNext = SafePnextCopy(copy_src.pNext);
+
+    if (copy_src.pInitialData != nullptr) {
+        auto temp = new std::byte[copy_src.initialDataSize];
+        std::memcpy(temp, copy_src.pInitialData, copy_src.initialDataSize);
+        pInitialData = temp;
+    }
 }
 
 safe_VkValidationCacheCreateInfoEXT& safe_VkValidationCacheCreateInfoEXT::operator=(
     const safe_VkValidationCacheCreateInfoEXT& copy_src) {
     if (&copy_src == this) return *this;
 
+    if (pInitialData != nullptr) {
+        auto temp = reinterpret_cast<const std::byte*>(pInitialData);
+        delete[] temp;
+    }
     FreePnextChain(pNext);
 
     sType = copy_src.sType;
     flags = copy_src.flags;
     initialDataSize = copy_src.initialDataSize;
-    pInitialData = copy_src.pInitialData;
     pNext = SafePnextCopy(copy_src.pNext);
+
+    if (copy_src.pInitialData != nullptr) {
+        auto temp = new std::byte[copy_src.initialDataSize];
+        std::memcpy(temp, copy_src.pInitialData, copy_src.initialDataSize);
+        pInitialData = temp;
+    }
 
     return *this;
 }
 
-safe_VkValidationCacheCreateInfoEXT::~safe_VkValidationCacheCreateInfoEXT() { FreePnextChain(pNext); }
+safe_VkValidationCacheCreateInfoEXT::~safe_VkValidationCacheCreateInfoEXT() {
+    if (pInitialData != nullptr) {
+        auto temp = reinterpret_cast<const std::byte*>(pInitialData);
+        delete[] temp;
+    }
+    FreePnextChain(pNext);
+}
 
 void safe_VkValidationCacheCreateInfoEXT::initialize(const VkValidationCacheCreateInfoEXT* in_struct,
                                                      [[maybe_unused]] PNextCopyState* copy_state) {
+    if (pInitialData != nullptr) {
+        auto temp = reinterpret_cast<const std::byte*>(pInitialData);
+        delete[] temp;
+    }
     FreePnextChain(pNext);
     sType = in_struct->sType;
     flags = in_struct->flags;
     initialDataSize = in_struct->initialDataSize;
-    pInitialData = in_struct->pInitialData;
     pNext = SafePnextCopy(in_struct->pNext, copy_state);
+
+    if (in_struct->pInitialData != nullptr) {
+        auto temp = new std::byte[in_struct->initialDataSize];
+        std::memcpy(temp, in_struct->pInitialData, in_struct->initialDataSize);
+        pInitialData = temp;
+    }
 }
 
 void safe_VkValidationCacheCreateInfoEXT::initialize(const safe_VkValidationCacheCreateInfoEXT* copy_src,
@@ -5167,8 +5198,13 @@ void safe_VkValidationCacheCreateInfoEXT::initialize(const safe_VkValidationCach
     sType = copy_src->sType;
     flags = copy_src->flags;
     initialDataSize = copy_src->initialDataSize;
-    pInitialData = copy_src->pInitialData;
     pNext = SafePnextCopy(copy_src->pNext);
+
+    if (copy_src->pInitialData != nullptr) {
+        auto temp = new std::byte[copy_src->initialDataSize];
+        std::memcpy(temp, copy_src->pInitialData, copy_src->initialDataSize);
+        pInitialData = temp;
+    }
 }
 
 safe_VkShaderModuleValidationCacheCreateInfoEXT::safe_VkShaderModuleValidationCacheCreateInfoEXT(
