@@ -13849,6 +13849,174 @@ void safe_VkPhysicalDeviceLinearColorAttachmentFeaturesNV::initialize(
     pNext = SafePnextCopy(copy_src->pNext);
 }
 
+safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV::safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV(
+    const VkPhysicalDeviceApplicationDriverStateFeaturesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType), applicationDriverState(in_struct->applicationDriverState) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV::safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV()
+    : sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV), pNext(nullptr), applicationDriverState() {}
+
+safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV::safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV(
+    const safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV& copy_src) {
+    sType = copy_src.sType;
+    applicationDriverState = copy_src.applicationDriverState;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV& safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV::operator=(
+    const safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    applicationDriverState = copy_src.applicationDriverState;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV::~safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV::initialize(
+    const VkPhysicalDeviceApplicationDriverStateFeaturesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    applicationDriverState = in_struct->applicationDriverState;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV::initialize(
+    const safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    applicationDriverState = copy_src->applicationDriverState;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV::safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV(
+    const VkPhysicalDeviceApplicationDriverStatePropertiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state,
+    bool copy_pnext)
+    : sType(in_struct->sType) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+    for (uint32_t i = 0; i < VK_UUID_SIZE; ++i) {
+        driverStateCompatUUID[i] = in_struct->driverStateCompatUUID[i];
+    }
+}
+
+safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV::safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV()
+    : sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV), pNext(nullptr) {}
+
+safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV::safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV(
+    const safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV& copy_src) {
+    sType = copy_src.sType;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    for (uint32_t i = 0; i < VK_UUID_SIZE; ++i) {
+        driverStateCompatUUID[i] = copy_src.driverStateCompatUUID[i];
+    }
+}
+
+safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV& safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV::operator=(
+    const safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    for (uint32_t i = 0; i < VK_UUID_SIZE; ++i) {
+        driverStateCompatUUID[i] = copy_src.driverStateCompatUUID[i];
+    }
+
+    return *this;
+}
+
+safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV::~safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV::initialize(
+    const VkPhysicalDeviceApplicationDriverStatePropertiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+
+    for (uint32_t i = 0; i < VK_UUID_SIZE; ++i) {
+        driverStateCompatUUID[i] = in_struct->driverStateCompatUUID[i];
+    }
+}
+
+void safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV::initialize(
+    const safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    pNext = SafePnextCopy(copy_src->pNext);
+
+    for (uint32_t i = 0; i < VK_UUID_SIZE; ++i) {
+        driverStateCompatUUID[i] = copy_src->driverStateCompatUUID[i];
+    }
+}
+
+safe_VkApplicationDriverStateRestoreInfoNV::safe_VkApplicationDriverStateRestoreInfoNV(
+    const VkApplicationDriverStateRestoreInfoNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType), restoreDataSize(in_struct->restoreDataSize), pRestoreData(in_struct->pRestoreData) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkApplicationDriverStateRestoreInfoNV::safe_VkApplicationDriverStateRestoreInfoNV()
+    : sType(VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV), pNext(nullptr), restoreDataSize(), pRestoreData(nullptr) {}
+
+safe_VkApplicationDriverStateRestoreInfoNV::safe_VkApplicationDriverStateRestoreInfoNV(
+    const safe_VkApplicationDriverStateRestoreInfoNV& copy_src) {
+    sType = copy_src.sType;
+    restoreDataSize = copy_src.restoreDataSize;
+    pRestoreData = copy_src.pRestoreData;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkApplicationDriverStateRestoreInfoNV& safe_VkApplicationDriverStateRestoreInfoNV::operator=(
+    const safe_VkApplicationDriverStateRestoreInfoNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    restoreDataSize = copy_src.restoreDataSize;
+    pRestoreData = copy_src.pRestoreData;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkApplicationDriverStateRestoreInfoNV::~safe_VkApplicationDriverStateRestoreInfoNV() { FreePnextChain(pNext); }
+
+void safe_VkApplicationDriverStateRestoreInfoNV::initialize(const VkApplicationDriverStateRestoreInfoNV* in_struct,
+                                                            [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    restoreDataSize = in_struct->restoreDataSize;
+    pRestoreData = in_struct->pRestoreData;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkApplicationDriverStateRestoreInfoNV::initialize(const safe_VkApplicationDriverStateRestoreInfoNV* copy_src,
+                                                            [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    restoreDataSize = copy_src->restoreDataSize;
+    pRestoreData = copy_src->pRestoreData;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
 safe_VkImageViewSampleWeightCreateInfoQCOM::safe_VkImageViewSampleWeightCreateInfoQCOM(
     const VkImageViewSampleWeightCreateInfoQCOM* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
     : sType(in_struct->sType),
@@ -26619,6 +26787,587 @@ void safe_VkYcbcrImageMipmapsImageFormatPropertiesNV::initialize(const safe_VkYc
     multiLevelViews = copy_src->multiLevelViews;
     multiLevelYcbcrConversion = copy_src->multiLevelYcbcrConversion;
     preciseLevelDimensions = copy_src->preciseLevelDimensions;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV::safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+    const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state,
+    bool copy_pnext)
+    : sType(in_struct->sType), videoEncodeDownsampledPictures(in_struct->videoEncodeDownsampledPictures) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV::safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV()
+    : sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV),
+      pNext(nullptr),
+      videoEncodeDownsampledPictures() {}
+
+safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV::safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+    const safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV& copy_src) {
+    sType = copy_src.sType;
+    videoEncodeDownsampledPictures = copy_src.videoEncodeDownsampledPictures;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV&
+safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV::operator=(
+    const safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    videoEncodeDownsampledPictures = copy_src.videoEncodeDownsampledPictures;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV::~safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV::initialize(
+    const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    videoEncodeDownsampledPictures = in_struct->videoEncodeDownsampledPictures;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV::initialize(
+    const safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    videoEncodeDownsampledPictures = copy_src->videoEncodeDownsampledPictures;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV::safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV(
+    const VkVideoEncodeDownsampledPicturesCapabilitiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType),
+      flags(in_struct->flags),
+      supportedReferenceSources(in_struct->supportedReferenceSources),
+      minEncodeInputCodedExtent(in_struct->minEncodeInputCodedExtent),
+      supportedDownsampleFactors(in_struct->supportedDownsampleFactors),
+      requiredComponents(in_struct->requiredComponents),
+      downsampledPictureGranularity(in_struct->downsampledPictureGranularity) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV::safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV()
+    : sType(VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV),
+      pNext(nullptr),
+      flags(),
+      supportedReferenceSources(),
+      minEncodeInputCodedExtent(),
+      supportedDownsampleFactors(),
+      requiredComponents(),
+      downsampledPictureGranularity() {}
+
+safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV::safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV(
+    const safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV& copy_src) {
+    sType = copy_src.sType;
+    flags = copy_src.flags;
+    supportedReferenceSources = copy_src.supportedReferenceSources;
+    minEncodeInputCodedExtent = copy_src.minEncodeInputCodedExtent;
+    supportedDownsampleFactors = copy_src.supportedDownsampleFactors;
+    requiredComponents = copy_src.requiredComponents;
+    downsampledPictureGranularity = copy_src.downsampledPictureGranularity;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV& safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV::operator=(
+    const safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    flags = copy_src.flags;
+    supportedReferenceSources = copy_src.supportedReferenceSources;
+    minEncodeInputCodedExtent = copy_src.minEncodeInputCodedExtent;
+    supportedDownsampleFactors = copy_src.supportedDownsampleFactors;
+    requiredComponents = copy_src.requiredComponents;
+    downsampledPictureGranularity = copy_src.downsampledPictureGranularity;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV::~safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV::initialize(
+    const VkVideoEncodeDownsampledPicturesCapabilitiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    flags = in_struct->flags;
+    supportedReferenceSources = in_struct->supportedReferenceSources;
+    minEncodeInputCodedExtent = in_struct->minEncodeInputCodedExtent;
+    supportedDownsampleFactors = in_struct->supportedDownsampleFactors;
+    requiredComponents = in_struct->requiredComponents;
+    downsampledPictureGranularity = in_struct->downsampledPictureGranularity;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV::initialize(
+    const safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    flags = copy_src->flags;
+    supportedReferenceSources = copy_src->supportedReferenceSources;
+    minEncodeInputCodedExtent = copy_src->minEncodeInputCodedExtent;
+    supportedDownsampleFactors = copy_src->supportedDownsampleFactors;
+    requiredComponents = copy_src->requiredComponents;
+    downsampledPictureGranularity = copy_src->downsampledPictureGranularity;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV::safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+    const VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state,
+    bool copy_pnext)
+    : sType(in_struct->sType),
+      prefersDownsampledPictures(in_struct->prefersDownsampledPictures),
+      preferredReferenceSource(in_struct->preferredReferenceSource),
+      usedDownsampleFactors(in_struct->usedDownsampleFactors) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV::safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV()
+    : sType(VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV),
+      pNext(nullptr),
+      prefersDownsampledPictures(),
+      preferredReferenceSource(),
+      usedDownsampleFactors() {}
+
+safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV::safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+    const safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV& copy_src) {
+    sType = copy_src.sType;
+    prefersDownsampledPictures = copy_src.prefersDownsampledPictures;
+    preferredReferenceSource = copy_src.preferredReferenceSource;
+    usedDownsampleFactors = copy_src.usedDownsampleFactors;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV&
+safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV::operator=(
+    const safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    prefersDownsampledPictures = copy_src.prefersDownsampledPictures;
+    preferredReferenceSource = copy_src.preferredReferenceSource;
+    usedDownsampleFactors = copy_src.usedDownsampleFactors;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV::~safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV::initialize(
+    const VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    prefersDownsampledPictures = in_struct->prefersDownsampledPictures;
+    preferredReferenceSource = in_struct->preferredReferenceSource;
+    usedDownsampleFactors = in_struct->usedDownsampleFactors;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV::initialize(
+    const safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    prefersDownsampledPictures = copy_src->prefersDownsampledPictures;
+    preferredReferenceSource = copy_src->preferredReferenceSource;
+    usedDownsampleFactors = copy_src->usedDownsampleFactors;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkVideoEncodeDownsampledPicturesInfoNV::safe_VkVideoEncodeDownsampledPicturesInfoNV(
+    const VkVideoEncodeDownsampledPicturesInfoNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType),
+      downsampleFactors(in_struct->downsampleFactors),
+      downsampledInputPictureCount(in_struct->downsampledInputPictureCount),
+      pDownsampledInputPictures(nullptr),
+      filterClass(in_struct->filterClass),
+      referenceSource(in_struct->referenceSource),
+      components(in_struct->components) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+    if (downsampledInputPictureCount && in_struct->pDownsampledInputPictures) {
+        pDownsampledInputPictures = new safe_VkVideoPictureResourceInfoKHR[downsampledInputPictureCount];
+        for (uint32_t i = 0; i < downsampledInputPictureCount; ++i) {
+            pDownsampledInputPictures[i].initialize(&in_struct->pDownsampledInputPictures[i]);
+        }
+    }
+}
+
+safe_VkVideoEncodeDownsampledPicturesInfoNV::safe_VkVideoEncodeDownsampledPicturesInfoNV()
+    : sType(VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV),
+      pNext(nullptr),
+      downsampleFactors(),
+      downsampledInputPictureCount(),
+      pDownsampledInputPictures(nullptr),
+      filterClass(),
+      referenceSource(),
+      components() {}
+
+safe_VkVideoEncodeDownsampledPicturesInfoNV::safe_VkVideoEncodeDownsampledPicturesInfoNV(
+    const safe_VkVideoEncodeDownsampledPicturesInfoNV& copy_src) {
+    sType = copy_src.sType;
+    downsampleFactors = copy_src.downsampleFactors;
+    downsampledInputPictureCount = copy_src.downsampledInputPictureCount;
+    pDownsampledInputPictures = nullptr;
+    filterClass = copy_src.filterClass;
+    referenceSource = copy_src.referenceSource;
+    components = copy_src.components;
+    pNext = SafePnextCopy(copy_src.pNext);
+    if (downsampledInputPictureCount && copy_src.pDownsampledInputPictures) {
+        pDownsampledInputPictures = new safe_VkVideoPictureResourceInfoKHR[downsampledInputPictureCount];
+        for (uint32_t i = 0; i < downsampledInputPictureCount; ++i) {
+            pDownsampledInputPictures[i].initialize(&copy_src.pDownsampledInputPictures[i]);
+        }
+    }
+}
+
+safe_VkVideoEncodeDownsampledPicturesInfoNV& safe_VkVideoEncodeDownsampledPicturesInfoNV::operator=(
+    const safe_VkVideoEncodeDownsampledPicturesInfoNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    if (pDownsampledInputPictures) delete[] pDownsampledInputPictures;
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    downsampleFactors = copy_src.downsampleFactors;
+    downsampledInputPictureCount = copy_src.downsampledInputPictureCount;
+    pDownsampledInputPictures = nullptr;
+    filterClass = copy_src.filterClass;
+    referenceSource = copy_src.referenceSource;
+    components = copy_src.components;
+    pNext = SafePnextCopy(copy_src.pNext);
+    if (downsampledInputPictureCount && copy_src.pDownsampledInputPictures) {
+        pDownsampledInputPictures = new safe_VkVideoPictureResourceInfoKHR[downsampledInputPictureCount];
+        for (uint32_t i = 0; i < downsampledInputPictureCount; ++i) {
+            pDownsampledInputPictures[i].initialize(&copy_src.pDownsampledInputPictures[i]);
+        }
+    }
+
+    return *this;
+}
+
+safe_VkVideoEncodeDownsampledPicturesInfoNV::~safe_VkVideoEncodeDownsampledPicturesInfoNV() {
+    if (pDownsampledInputPictures) delete[] pDownsampledInputPictures;
+    FreePnextChain(pNext);
+}
+
+void safe_VkVideoEncodeDownsampledPicturesInfoNV::initialize(const VkVideoEncodeDownsampledPicturesInfoNV* in_struct,
+                                                             [[maybe_unused]] PNextCopyState* copy_state) {
+    if (pDownsampledInputPictures) delete[] pDownsampledInputPictures;
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    downsampleFactors = in_struct->downsampleFactors;
+    downsampledInputPictureCount = in_struct->downsampledInputPictureCount;
+    pDownsampledInputPictures = nullptr;
+    filterClass = in_struct->filterClass;
+    referenceSource = in_struct->referenceSource;
+    components = in_struct->components;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    if (downsampledInputPictureCount && in_struct->pDownsampledInputPictures) {
+        pDownsampledInputPictures = new safe_VkVideoPictureResourceInfoKHR[downsampledInputPictureCount];
+        for (uint32_t i = 0; i < downsampledInputPictureCount; ++i) {
+            pDownsampledInputPictures[i].initialize(&in_struct->pDownsampledInputPictures[i]);
+        }
+    }
+}
+
+void safe_VkVideoEncodeDownsampledPicturesInfoNV::initialize(const safe_VkVideoEncodeDownsampledPicturesInfoNV* copy_src,
+                                                             [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    downsampleFactors = copy_src->downsampleFactors;
+    downsampledInputPictureCount = copy_src->downsampledInputPictureCount;
+    pDownsampledInputPictures = nullptr;
+    filterClass = copy_src->filterClass;
+    referenceSource = copy_src->referenceSource;
+    components = copy_src->components;
+    pNext = SafePnextCopy(copy_src->pNext);
+    if (downsampledInputPictureCount && copy_src->pDownsampledInputPictures) {
+        pDownsampledInputPictures = new safe_VkVideoPictureResourceInfoKHR[downsampledInputPictureCount];
+        for (uint32_t i = 0; i < downsampledInputPictureCount; ++i) {
+            pDownsampledInputPictures[i].initialize(&copy_src->pDownsampledInputPictures[i]);
+        }
+    }
+}
+
+safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV::safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(
+    const VkVideoEncodeDownsampledPicturesSessionCreateInfoNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state,
+    bool copy_pnext)
+    : sType(in_struct->sType), downsampleFactors(in_struct->downsampleFactors) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV::safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV()
+    : sType(VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV), pNext(nullptr), downsampleFactors() {}
+
+safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV::safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(
+    const safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV& copy_src) {
+    sType = copy_src.sType;
+    downsampleFactors = copy_src.downsampleFactors;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV& safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV::operator=(
+    const safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    downsampleFactors = copy_src.downsampleFactors;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV::~safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV::initialize(
+    const VkVideoEncodeDownsampledPicturesSessionCreateInfoNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    downsampleFactors = in_struct->downsampleFactors;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV::initialize(
+    const safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    downsampleFactors = copy_src->downsampleFactors;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV::safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV(
+    const VkVideoEncodeDownsampledPictureImageCreateInfoNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType), downsampleFactors(in_struct->downsampleFactors) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV::safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV()
+    : sType(VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV), pNext(nullptr), downsampleFactors() {}
+
+safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV::safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV(
+    const safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV& copy_src) {
+    sType = copy_src.sType;
+    downsampleFactors = copy_src.downsampleFactors;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV& safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV::operator=(
+    const safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    downsampleFactors = copy_src.downsampleFactors;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV::~safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV::initialize(
+    const VkVideoEncodeDownsampledPictureImageCreateInfoNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    downsampleFactors = in_struct->downsampleFactors;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV::initialize(
+    const safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    downsampleFactors = copy_src->downsampleFactors;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV::
+    safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+        const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV* in_struct,
+        [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType), videoEncodeRateLimitedQuantizationMap(in_struct->videoEncodeRateLimitedQuantizationMap) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV::
+    safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV()
+    : sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV),
+      pNext(nullptr),
+      videoEncodeRateLimitedQuantizationMap() {}
+
+safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV::
+    safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+        const safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV& copy_src) {
+    sType = copy_src.sType;
+    videoEncodeRateLimitedQuantizationMap = copy_src.videoEncodeRateLimitedQuantizationMap;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV&
+safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV::operator=(
+    const safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    videoEncodeRateLimitedQuantizationMap = copy_src.videoEncodeRateLimitedQuantizationMap;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV::
+    ~safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV::initialize(
+    const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    videoEncodeRateLimitedQuantizationMap = in_struct->videoEncodeRateLimitedQuantizationMap;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV::initialize(
+    const safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV* copy_src,
+    [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    videoEncodeRateLimitedQuantizationMap = copy_src->videoEncodeRateLimitedQuantizationMap;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV::safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+    const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state,
+    bool copy_pnext)
+    : sType(in_struct->sType), rateLimitedDeltaFlags(in_struct->rateLimitedDeltaFlags) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV::safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV()
+    : sType(VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV),
+      pNext(nullptr),
+      rateLimitedDeltaFlags() {}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV::safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+    const safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV& copy_src) {
+    sType = copy_src.sType;
+    rateLimitedDeltaFlags = copy_src.rateLimitedDeltaFlags;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV& safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV::operator=(
+    const safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    rateLimitedDeltaFlags = copy_src.rateLimitedDeltaFlags;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV::~safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV() {
+    FreePnextChain(pNext);
+}
+
+void safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV::initialize(
+    const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    rateLimitedDeltaFlags = in_struct->rateLimitedDeltaFlags;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV::initialize(
+    const safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    rateLimitedDeltaFlags = copy_src->rateLimitedDeltaFlags;
+    pNext = SafePnextCopy(copy_src->pNext);
+}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV::safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV(
+    const VkVideoEncodeRateLimitedQuantizationMapInfoNV* in_struct, [[maybe_unused]] PNextCopyState* copy_state, bool copy_pnext)
+    : sType(in_struct->sType), rateLimited(in_struct->rateLimited) {
+    if (copy_pnext) {
+        pNext = SafePnextCopy(in_struct->pNext, copy_state);
+    }
+}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV::safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV()
+    : sType(VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV), pNext(nullptr), rateLimited() {}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV::safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV(
+    const safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV& copy_src) {
+    sType = copy_src.sType;
+    rateLimited = copy_src.rateLimited;
+    pNext = SafePnextCopy(copy_src.pNext);
+}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV& safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV::operator=(
+    const safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV& copy_src) {
+    if (&copy_src == this) return *this;
+
+    FreePnextChain(pNext);
+
+    sType = copy_src.sType;
+    rateLimited = copy_src.rateLimited;
+    pNext = SafePnextCopy(copy_src.pNext);
+
+    return *this;
+}
+
+safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV::~safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV() { FreePnextChain(pNext); }
+
+void safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV::initialize(const VkVideoEncodeRateLimitedQuantizationMapInfoNV* in_struct,
+                                                                    [[maybe_unused]] PNextCopyState* copy_state) {
+    FreePnextChain(pNext);
+    sType = in_struct->sType;
+    rateLimited = in_struct->rateLimited;
+    pNext = SafePnextCopy(in_struct->pNext, copy_state);
+}
+
+void safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV::initialize(
+    const safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV* copy_src, [[maybe_unused]] PNextCopyState* copy_state) {
+    sType = copy_src->sType;
+    rateLimited = copy_src->rateLimited;
     pNext = SafePnextCopy(copy_src->pNext);
 }
 
