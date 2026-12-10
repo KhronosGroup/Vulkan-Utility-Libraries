@@ -161,6 +161,8 @@ typedef struct VkuInstanceDispatchTable_ {
     PFN_vkCreateScreenSurfaceQNX CreateScreenSurfaceQNX;
     PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX GetPhysicalDeviceScreenPresentationSupportQNX;
 #endif  // VK_USE_PLATFORM_SCREEN_QNX
+    PFN_vkGetApplicationDriverStateDataNV GetApplicationDriverStateDataNV;
+    PFN_vkRestoreApplicationDriverStateNV RestoreApplicationDriverStateNV;
     PFN_vkGetPhysicalDeviceExternalTensorPropertiesARM GetPhysicalDeviceExternalTensorPropertiesARM;
     PFN_vkGetPhysicalDeviceOpticalFlowImageFormatsNV GetPhysicalDeviceOpticalFlowImageFormatsNV;
     PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT GetPhysicalDeviceCooperativeVectorPropertiesEXT;
@@ -1832,6 +1834,8 @@ static inline void vkuInitInstanceDispatchTable(VkInstance instance, VkuInstance
     table->CreateScreenSurfaceQNX = (PFN_vkCreateScreenSurfaceQNX)gipa(instance, "vkCreateScreenSurfaceQNX");
     table->GetPhysicalDeviceScreenPresentationSupportQNX = (PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX)gipa(instance, "vkGetPhysicalDeviceScreenPresentationSupportQNX");
 #endif  // VK_USE_PLATFORM_SCREEN_QNX
+    table->GetApplicationDriverStateDataNV = (PFN_vkGetApplicationDriverStateDataNV)gipa(instance, "vkGetApplicationDriverStateDataNV");
+    table->RestoreApplicationDriverStateNV = (PFN_vkRestoreApplicationDriverStateNV)gipa(instance, "vkRestoreApplicationDriverStateNV");
     table->GetPhysicalDeviceExternalTensorPropertiesARM = (PFN_vkGetPhysicalDeviceExternalTensorPropertiesARM)gipa(instance, "vkGetPhysicalDeviceExternalTensorPropertiesARM");
     table->GetPhysicalDeviceOpticalFlowImageFormatsNV = (PFN_vkGetPhysicalDeviceOpticalFlowImageFormatsNV)gipa(instance, "vkGetPhysicalDeviceOpticalFlowImageFormatsNV");
     table->GetPhysicalDeviceCooperativeVectorPropertiesEXT = (PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT)gipa(instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT");

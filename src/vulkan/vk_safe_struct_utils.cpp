@@ -1989,6 +1989,12 @@ void *SafePnextCopy(const void *pNext, PNextCopyState* copy_state) {
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV:
                 safe_pNext = new safe_VkPhysicalDeviceLinearColorAttachmentFeaturesNV(reinterpret_cast<const VkPhysicalDeviceLinearColorAttachmentFeaturesNV *>(pNext), copy_state, false);
                 break;
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV:
+                safe_pNext = new safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV(reinterpret_cast<const VkPhysicalDeviceApplicationDriverStateFeaturesNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV:
+                safe_pNext = new safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV(reinterpret_cast<const VkPhysicalDeviceApplicationDriverStatePropertiesNV *>(pNext), copy_state, false);
+                break;
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT:
                 safe_pNext = new safe_VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT(reinterpret_cast<const VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT *>(pNext), copy_state, false);
                 break;
@@ -2578,6 +2584,33 @@ void *SafePnextCopy(const void *pNext, PNextCopyState* copy_state) {
                 break;
             case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV:
                 safe_pNext = new safe_VkYcbcrImageMipmapsImageFormatPropertiesNV(reinterpret_cast<const VkYcbcrImageMipmapsImageFormatPropertiesNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV:
+                safe_pNext = new safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(reinterpret_cast<const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV:
+                safe_pNext = new safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV(reinterpret_cast<const VkVideoEncodeDownsampledPicturesCapabilitiesNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV:
+                safe_pNext = new safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(reinterpret_cast<const VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV:
+                safe_pNext = new safe_VkVideoEncodeDownsampledPicturesInfoNV(reinterpret_cast<const VkVideoEncodeDownsampledPicturesInfoNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV:
+                safe_pNext = new safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(reinterpret_cast<const VkVideoEncodeDownsampledPicturesSessionCreateInfoNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV:
+                safe_pNext = new safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV(reinterpret_cast<const VkVideoEncodeDownsampledPictureImageCreateInfoNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV:
+                safe_pNext = new safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(reinterpret_cast<const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV:
+                safe_pNext = new safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(reinterpret_cast<const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV *>(pNext), copy_state, false);
+                break;
+            case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV:
+                safe_pNext = new safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV(reinterpret_cast<const VkVideoEncodeRateLimitedQuantizationMapInfoNV *>(pNext), copy_state, false);
                 break;
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE:
                 safe_pNext = new safe_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(reinterpret_cast<const VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE *>(pNext), copy_state, false);
@@ -4588,6 +4621,12 @@ void FreePnextChain(const void *pNext) {
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV:
             delete reinterpret_cast<safe_VkPhysicalDeviceLinearColorAttachmentFeaturesNV *>(header);
             break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV:
+            delete reinterpret_cast<safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV:
+            delete reinterpret_cast<safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV *>(header);
+            break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT:
             delete reinterpret_cast<safe_VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT *>(header);
             break;
@@ -5177,6 +5216,33 @@ void FreePnextChain(const void *pNext) {
             break;
         case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV:
             delete reinterpret_cast<safe_VkYcbcrImageMipmapsImageFormatPropertiesNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV:
+            delete reinterpret_cast<safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV:
+            delete reinterpret_cast<safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV:
+            delete reinterpret_cast<safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV:
+            delete reinterpret_cast<safe_VkVideoEncodeDownsampledPicturesInfoNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV:
+            delete reinterpret_cast<safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV:
+            delete reinterpret_cast<safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV:
+            delete reinterpret_cast<safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV:
+            delete reinterpret_cast<safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV *>(header);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV:
+            delete reinterpret_cast<safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV *>(header);
             break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE:
             delete reinterpret_cast<safe_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE *>(header);

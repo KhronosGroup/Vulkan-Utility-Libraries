@@ -110,6 +110,8 @@ static inline const char* string_VkResult(VkResult input_value) {
             return "VK_ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR";
         case VK_ERROR_COMPRESSION_EXHAUSTED_EXT:
             return "VK_ERROR_COMPRESSION_EXHAUSTED_EXT";
+        case VK_ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV:
+            return "VK_ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV";
         case VK_INCOMPATIBLE_SHADER_BINARY_EXT:
             return "VK_INCOMPATIBLE_SHADER_BINARY_EXT";
         case VK_PIPELINE_BINARY_MISSING_KHR:
@@ -1846,6 +1848,12 @@ static inline const char* string_VkStructureType(VkStructureType input_value) {
             return "VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV";
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV:
             return "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV";
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV:
+            return "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV";
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV:
+            return "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV";
+        case VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV:
+            return "VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV";
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR:
             return "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR";
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT:
@@ -2668,6 +2676,24 @@ static inline const char* string_VkStructureType(VkStructureType input_value) {
             return "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV";
         case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV:
             return "VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV";
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV:
+            return "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV:
+            return "VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV:
+            return "VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV:
+            return "VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV:
+            return "VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV:
+            return "VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV";
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV:
+            return "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV:
+            return "VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV:
+            return "VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV";
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE:
             return "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE";
         case VK_STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE:
@@ -4442,6 +4468,8 @@ static inline const char* string_VkDriverId(VkDriverId input_value) {
             return "VK_DRIVER_ID_MOMOTEN";
         case VK_DRIVER_ID_AURORA_BOREALIS:
             return "VK_DRIVER_ID_AURORA_BOREALIS";
+        case VK_DRIVER_ID_MESA_DORAJI:
+            return "VK_DRIVER_ID_MESA_DORAJI";
         default:
             return "Unhandled VkDriverId";
     }
@@ -6338,6 +6366,16 @@ static inline const char* string_VkImageTilingControlEXT(VkImageTilingControlEXT
             return "VK_IMAGE_TILING_CONTROL_MAX_PERFORMANCE_EXT";
         default:
             return "Unhandled VkImageTilingControlEXT";
+    }
+}
+static inline const char* string_VkVideoEncodeDownsamplingFilterClassNV(VkVideoEncodeDownsamplingFilterClassNV input_value) {
+    switch (input_value) {
+        case VK_VIDEO_ENCODE_DOWNSAMPLING_FILTER_CLASS_LOW_PASS_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLING_FILTER_CLASS_LOW_PASS_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLING_FILTER_CLASS_POINT_SAMPLED_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLING_FILTER_CLASS_POINT_SAMPLED_NV";
+        default:
+            return "Unhandled VkVideoEncodeDownsamplingFilterClassNV";
     }
 }
 static inline const char* string_VkHdrSmpteSt209450PowerPreferenceGOOGLE(VkHdrSmpteSt209450PowerPreferenceGOOGLE input_value) {
@@ -9480,6 +9518,8 @@ static inline const char* string_VkVideoSessionCreateFlagBitsKHR(VkVideoSessionC
             return "VK_VIDEO_SESSION_CREATE_ALLOW_ENCODE_EMPHASIS_MAP_BIT_KHR";
         case VK_VIDEO_SESSION_CREATE_INLINE_SESSION_PARAMETERS_BIT_KHR:
             return "VK_VIDEO_SESSION_CREATE_INLINE_SESSION_PARAMETERS_BIT_KHR";
+        case VK_VIDEO_SESSION_CREATE_ALLOW_ENCODE_DOWNSAMPLED_PICTURES_BIT_NV:
+            return "VK_VIDEO_SESSION_CREATE_ALLOW_ENCODE_DOWNSAMPLED_PICTURES_BIT_NV";
         default:
             return "Unhandled VkVideoSessionCreateFlagBitsKHR";
     }
@@ -12445,6 +12485,149 @@ static inline std::string string_VkCooperativeMatrixFlagsEXT(VkCooperativeMatrix
     return ret;
 }
 #endif // __cplusplus
+static inline const char* string_VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV(VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV input_value) {
+    switch (input_value) {
+        case VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_INPUT_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_INPUT_BIT_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_IMPLEMENTATION_DOWNSAMPLING_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_IMPLEMENTATION_DOWNSAMPLING_BIT_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_ENCODE_INPUT_MARGIN_READ_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_ENCODE_INPUT_MARGIN_READ_BIT_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_MARGIN_READ_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_MARGIN_READ_BIT_NV";
+        default:
+            return "Unhandled VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV";
+    }
+}
+
+#ifdef __cplusplus
+static inline std::string string_VkVideoEncodeDownsampledPicturesCapabilityFlagsNV(VkVideoEncodeDownsampledPicturesCapabilityFlagsNV input_value) {
+    std::string ret;
+    int index = 0;
+    while(input_value) {
+        if (input_value & 1) {
+            if( !ret.empty()) ret.append("|");
+            ret.append(string_VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV(static_cast<VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV>(1U << index)));
+        }
+        ++index;
+        input_value >>= 1;
+    }
+    if (ret.empty()) ret.append("VkVideoEncodeDownsampledPicturesCapabilityFlagsNV(0)");
+    return ret;
+}
+#endif // __cplusplus
+static inline const char* string_VkVideoEncodeDownsampledReferenceSourceFlagBitsNV(VkVideoEncodeDownsampledReferenceSourceFlagBitsNV input_value) {
+    switch (input_value) {
+        case VK_VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_NONE_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_NONE_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_IMPLEMENTATION_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_IMPLEMENTATION_BIT_NV";
+        default:
+            return "Unhandled VkVideoEncodeDownsampledReferenceSourceFlagBitsNV";
+    }
+}
+
+#ifdef __cplusplus
+static inline std::string string_VkVideoEncodeDownsampledReferenceSourceFlagsNV(VkVideoEncodeDownsampledReferenceSourceFlagsNV input_value) {
+    std::string ret;
+    int index = 0;
+    while(input_value) {
+        if (input_value & 1) {
+            if( !ret.empty()) ret.append("|");
+            ret.append(string_VkVideoEncodeDownsampledReferenceSourceFlagBitsNV(static_cast<VkVideoEncodeDownsampledReferenceSourceFlagBitsNV>(1U << index)));
+        }
+        ++index;
+        input_value >>= 1;
+    }
+    if (ret.empty()) ret.append("VkVideoEncodeDownsampledReferenceSourceFlagsNV(0)");
+    return ret;
+}
+#endif // __cplusplus
+static inline const char* string_VkVideoEncodeDownsampleFactorFlagBitsNV(VkVideoEncodeDownsampleFactorFlagBitsNV input_value) {
+    switch (input_value) {
+        case VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_2X2_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_2X2_BIT_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_4X4_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_4X4_BIT_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_8X8_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_8X8_BIT_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_16X16_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_16X16_BIT_NV";
+        default:
+            return "Unhandled VkVideoEncodeDownsampleFactorFlagBitsNV";
+    }
+}
+
+#ifdef __cplusplus
+static inline std::string string_VkVideoEncodeDownsampleFactorFlagsNV(VkVideoEncodeDownsampleFactorFlagsNV input_value) {
+    std::string ret;
+    int index = 0;
+    while(input_value) {
+        if (input_value & 1) {
+            if( !ret.empty()) ret.append("|");
+            ret.append(string_VkVideoEncodeDownsampleFactorFlagBitsNV(static_cast<VkVideoEncodeDownsampleFactorFlagBitsNV>(1U << index)));
+        }
+        ++index;
+        input_value >>= 1;
+    }
+    if (ret.empty()) ret.append("VkVideoEncodeDownsampleFactorFlagsNV(0)");
+    return ret;
+}
+#endif // __cplusplus
+static inline const char* string_VkVideoEncodeDownsampledPictureComponentFlagBitsNV(VkVideoEncodeDownsampledPictureComponentFlagBitsNV input_value) {
+    switch (input_value) {
+        case VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_LUMA_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_LUMA_BIT_NV";
+        case VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_CHROMA_BIT_NV:
+            return "VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_CHROMA_BIT_NV";
+        default:
+            return "Unhandled VkVideoEncodeDownsampledPictureComponentFlagBitsNV";
+    }
+}
+
+#ifdef __cplusplus
+static inline std::string string_VkVideoEncodeDownsampledPictureComponentFlagsNV(VkVideoEncodeDownsampledPictureComponentFlagsNV input_value) {
+    std::string ret;
+    int index = 0;
+    while(input_value) {
+        if (input_value & 1) {
+            if( !ret.empty()) ret.append("|");
+            ret.append(string_VkVideoEncodeDownsampledPictureComponentFlagBitsNV(static_cast<VkVideoEncodeDownsampledPictureComponentFlagBitsNV>(1U << index)));
+        }
+        ++index;
+        input_value >>= 1;
+    }
+    if (ret.empty()) ret.append("VkVideoEncodeDownsampledPictureComponentFlagsNV(0)");
+    return ret;
+}
+#endif // __cplusplus
+static inline const char* string_VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV(VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV input_value) {
+    switch (input_value) {
+        case VK_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_NEGATIVE_DELTAS_BIT_NV:
+            return "VK_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_NEGATIVE_DELTAS_BIT_NV";
+        case VK_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_POSITIVE_DELTAS_BIT_NV:
+            return "VK_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_POSITIVE_DELTAS_BIT_NV";
+        default:
+            return "Unhandled VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV";
+    }
+}
+
+#ifdef __cplusplus
+static inline std::string string_VkVideoEncodeRateLimitedQuantizationMapFlagsNV(VkVideoEncodeRateLimitedQuantizationMapFlagsNV input_value) {
+    std::string ret;
+    int index = 0;
+    while(input_value) {
+        if (input_value & 1) {
+            if( !ret.empty()) ret.append("|");
+            ret.append(string_VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV(static_cast<VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV>(1U << index)));
+        }
+        ++index;
+        input_value >>= 1;
+    }
+    if (ret.empty()) ret.append("VkVideoEncodeRateLimitedQuantizationMapFlagsNV(0)");
+    return ret;
+}
+#endif // __cplusplus
 // clang-format on
 
 // Same thing as string_VkStructureType, but prints out the API name
@@ -14396,6 +14579,12 @@ static inline const char* string_VkStructureName(VkStructureType input_value) {
             return "VkAccelerationStructureGeometrySpheresDataNV";
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV:
             return "VkPhysicalDeviceLinearColorAttachmentFeaturesNV";
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV:
+            return "VkPhysicalDeviceApplicationDriverStateFeaturesNV";
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV:
+            return "VkPhysicalDeviceApplicationDriverStatePropertiesNV";
+        case VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV:
+            return "VkApplicationDriverStateRestoreInfoNV";
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT:
             return "VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT";
         case VK_STRUCTURE_TYPE_IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM:
@@ -14948,6 +15137,24 @@ static inline const char* string_VkStructureName(VkStructureType input_value) {
             return "VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV";
         case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV:
             return "VkYcbcrImageMipmapsImageFormatPropertiesNV";
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV:
+            return "VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV:
+            return "VkVideoEncodeDownsampledPicturesCapabilitiesNV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV:
+            return "VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV:
+            return "VkVideoEncodeDownsampledPicturesInfoNV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV:
+            return "VkVideoEncodeDownsampledPicturesSessionCreateInfoNV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV:
+            return "VkVideoEncodeDownsampledPictureImageCreateInfoNV";
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV:
+            return "VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV:
+            return "VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV";
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV:
+            return "VkVideoEncodeRateLimitedQuantizationMapInfoNV";
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE:
             return "VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE";
         case VK_STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE:

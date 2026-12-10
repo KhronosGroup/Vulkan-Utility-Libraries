@@ -20052,6 +20052,68 @@ struct safe_VkPhysicalDeviceLinearColorAttachmentFeaturesNV {
         return reinterpret_cast<VkPhysicalDeviceLinearColorAttachmentFeaturesNV const*>(this);
     }
 };
+struct safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 applicationDriverState;
+
+    safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV(const VkPhysicalDeviceApplicationDriverStateFeaturesNV* in_struct,
+                                                          PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV(const safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV& copy_src);
+    safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV& operator=(
+        const safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV& copy_src);
+    safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV();
+    ~safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV();
+    void initialize(const VkPhysicalDeviceApplicationDriverStateFeaturesNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceApplicationDriverStateFeaturesNV* copy_src, PNextCopyState* copy_state = {});
+    VkPhysicalDeviceApplicationDriverStateFeaturesNV* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceApplicationDriverStateFeaturesNV*>(this);
+    }
+    VkPhysicalDeviceApplicationDriverStateFeaturesNV const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceApplicationDriverStateFeaturesNV const*>(this);
+    }
+};
+struct safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV {
+    VkStructureType sType;
+    void* pNext{};
+    uint8_t driverStateCompatUUID[VK_UUID_SIZE];
+
+    safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV(const VkPhysicalDeviceApplicationDriverStatePropertiesNV* in_struct,
+                                                            PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV(
+        const safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV& copy_src);
+    safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV& operator=(
+        const safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV& copy_src);
+    safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV();
+    ~safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV();
+    void initialize(const VkPhysicalDeviceApplicationDriverStatePropertiesNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceApplicationDriverStatePropertiesNV* copy_src, PNextCopyState* copy_state = {});
+    VkPhysicalDeviceApplicationDriverStatePropertiesNV* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceApplicationDriverStatePropertiesNV*>(this);
+    }
+    VkPhysicalDeviceApplicationDriverStatePropertiesNV const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceApplicationDriverStatePropertiesNV const*>(this);
+    }
+};
+struct safe_VkApplicationDriverStateRestoreInfoNV {
+    VkStructureType sType;
+    const void* pNext{};
+    size_t restoreDataSize;
+    const void* pRestoreData{};
+
+    safe_VkApplicationDriverStateRestoreInfoNV(const VkApplicationDriverStateRestoreInfoNV* in_struct,
+                                               PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkApplicationDriverStateRestoreInfoNV(const safe_VkApplicationDriverStateRestoreInfoNV& copy_src);
+    safe_VkApplicationDriverStateRestoreInfoNV& operator=(const safe_VkApplicationDriverStateRestoreInfoNV& copy_src);
+    safe_VkApplicationDriverStateRestoreInfoNV();
+    ~safe_VkApplicationDriverStateRestoreInfoNV();
+    void initialize(const VkApplicationDriverStateRestoreInfoNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkApplicationDriverStateRestoreInfoNV* copy_src, PNextCopyState* copy_state = {});
+    VkApplicationDriverStateRestoreInfoNV* ptr() { return reinterpret_cast<VkApplicationDriverStateRestoreInfoNV*>(this); }
+    VkApplicationDriverStateRestoreInfoNV const* ptr() const {
+        return reinterpret_cast<VkApplicationDriverStateRestoreInfoNV const*>(this);
+    }
+};
 struct safe_VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT {
     VkStructureType sType;
     void* pNext{};
@@ -25832,6 +25894,215 @@ struct safe_VkYcbcrImageMipmapsImageFormatPropertiesNV {
     }
     VkYcbcrImageMipmapsImageFormatPropertiesNV const* ptr() const {
         return reinterpret_cast<VkYcbcrImageMipmapsImageFormatPropertiesNV const*>(this);
+    }
+};
+struct safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 videoEncodeDownsampledPictures;
+
+    safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+        const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV* in_struct, PNextCopyState* copy_state = {},
+        bool copy_pnext = true);
+    safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+        const safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV& copy_src);
+    safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV& operator=(
+        const safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV& copy_src);
+    safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV();
+    ~safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV();
+    void initialize(const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV* copy_src, PNextCopyState* copy_state = {});
+    VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV*>(this);
+    }
+    VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const*>(this);
+    }
+};
+struct safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV {
+    VkStructureType sType;
+    void* pNext{};
+    VkVideoEncodeDownsampledPicturesCapabilityFlagsNV flags;
+    VkVideoEncodeDownsampledReferenceSourceFlagsNV supportedReferenceSources;
+    VkExtent2D minEncodeInputCodedExtent;
+    VkVideoEncodeDownsampleFactorFlagsNV supportedDownsampleFactors;
+    VkVideoEncodeDownsampledPictureComponentFlagsNV requiredComponents;
+    VkExtent2D downsampledPictureGranularity;
+
+    safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV(const VkVideoEncodeDownsampledPicturesCapabilitiesNV* in_struct,
+                                                        PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV(const safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV& copy_src);
+    safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV& operator=(
+        const safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV& copy_src);
+    safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV();
+    ~safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV();
+    void initialize(const VkVideoEncodeDownsampledPicturesCapabilitiesNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkVideoEncodeDownsampledPicturesCapabilitiesNV* copy_src, PNextCopyState* copy_state = {});
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV* ptr() {
+        return reinterpret_cast<VkVideoEncodeDownsampledPicturesCapabilitiesNV*>(this);
+    }
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV const* ptr() const {
+        return reinterpret_cast<VkVideoEncodeDownsampledPicturesCapabilitiesNV const*>(this);
+    }
+};
+struct safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 prefersDownsampledPictures;
+    VkVideoEncodeDownsampledReferenceSourceFlagBitsNV preferredReferenceSource;
+    VkVideoEncodeDownsampleFactorFlagsNV usedDownsampleFactors;
+
+    safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+        const VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV* in_struct, PNextCopyState* copy_state = {},
+        bool copy_pnext = true);
+    safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+        const safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV& copy_src);
+    safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV& operator=(
+        const safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV& copy_src);
+    safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV();
+    ~safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV();
+    void initialize(const VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV* copy_src, PNextCopyState* copy_state = {});
+    VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV* ptr() {
+        return reinterpret_cast<VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV*>(this);
+    }
+    VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const* ptr() const {
+        return reinterpret_cast<VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const*>(this);
+    }
+};
+struct safe_VkVideoEncodeDownsampledPicturesInfoNV {
+    VkStructureType sType;
+    const void* pNext{};
+    VkVideoEncodeDownsampleFactorFlagsNV downsampleFactors;
+    uint32_t downsampledInputPictureCount;
+    safe_VkVideoPictureResourceInfoKHR* pDownsampledInputPictures{};
+    VkVideoEncodeDownsamplingFilterClassNV filterClass;
+    VkVideoEncodeDownsampledReferenceSourceFlagBitsNV referenceSource;
+    VkVideoEncodeDownsampledPictureComponentFlagsNV components;
+
+    safe_VkVideoEncodeDownsampledPicturesInfoNV(const VkVideoEncodeDownsampledPicturesInfoNV* in_struct,
+                                                PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkVideoEncodeDownsampledPicturesInfoNV(const safe_VkVideoEncodeDownsampledPicturesInfoNV& copy_src);
+    safe_VkVideoEncodeDownsampledPicturesInfoNV& operator=(const safe_VkVideoEncodeDownsampledPicturesInfoNV& copy_src);
+    safe_VkVideoEncodeDownsampledPicturesInfoNV();
+    ~safe_VkVideoEncodeDownsampledPicturesInfoNV();
+    void initialize(const VkVideoEncodeDownsampledPicturesInfoNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkVideoEncodeDownsampledPicturesInfoNV* copy_src, PNextCopyState* copy_state = {});
+    VkVideoEncodeDownsampledPicturesInfoNV* ptr() { return reinterpret_cast<VkVideoEncodeDownsampledPicturesInfoNV*>(this); }
+    VkVideoEncodeDownsampledPicturesInfoNV const* ptr() const {
+        return reinterpret_cast<VkVideoEncodeDownsampledPicturesInfoNV const*>(this);
+    }
+};
+struct safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV {
+    VkStructureType sType;
+    const void* pNext{};
+    VkVideoEncodeDownsampleFactorFlagsNV downsampleFactors;
+
+    safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(const VkVideoEncodeDownsampledPicturesSessionCreateInfoNV* in_struct,
+                                                             PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(
+        const safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV& copy_src);
+    safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV& operator=(
+        const safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV& copy_src);
+    safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV();
+    ~safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV();
+    void initialize(const VkVideoEncodeDownsampledPicturesSessionCreateInfoNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV* copy_src, PNextCopyState* copy_state = {});
+    VkVideoEncodeDownsampledPicturesSessionCreateInfoNV* ptr() {
+        return reinterpret_cast<VkVideoEncodeDownsampledPicturesSessionCreateInfoNV*>(this);
+    }
+    VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const* ptr() const {
+        return reinterpret_cast<VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const*>(this);
+    }
+};
+struct safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV {
+    VkStructureType sType;
+    const void* pNext{};
+    VkVideoEncodeDownsampleFactorFlagsNV downsampleFactors;
+
+    safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV(const VkVideoEncodeDownsampledPictureImageCreateInfoNV* in_struct,
+                                                          PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV(const safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV& copy_src);
+    safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV& operator=(
+        const safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV& copy_src);
+    safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV();
+    ~safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV();
+    void initialize(const VkVideoEncodeDownsampledPictureImageCreateInfoNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkVideoEncodeDownsampledPictureImageCreateInfoNV* copy_src, PNextCopyState* copy_state = {});
+    VkVideoEncodeDownsampledPictureImageCreateInfoNV* ptr() {
+        return reinterpret_cast<VkVideoEncodeDownsampledPictureImageCreateInfoNV*>(this);
+    }
+    VkVideoEncodeDownsampledPictureImageCreateInfoNV const* ptr() const {
+        return reinterpret_cast<VkVideoEncodeDownsampledPictureImageCreateInfoNV const*>(this);
+    }
+};
+struct safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV {
+    VkStructureType sType;
+    void* pNext{};
+    VkBool32 videoEncodeRateLimitedQuantizationMap;
+
+    safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+        const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV* in_struct, PNextCopyState* copy_state = {},
+        bool copy_pnext = true);
+    safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+        const safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV& copy_src);
+    safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV& operator=(
+        const safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV& copy_src);
+    safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV();
+    ~safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV();
+    void initialize(const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV* in_struct,
+                    PNextCopyState* copy_state = {});
+    void initialize(const safe_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV* copy_src,
+                    PNextCopyState* copy_state = {});
+    VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV* ptr() {
+        return reinterpret_cast<VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV*>(this);
+    }
+    VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const* ptr() const {
+        return reinterpret_cast<VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const*>(this);
+    }
+};
+struct safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV {
+    VkStructureType sType;
+    void* pNext{};
+    VkVideoEncodeRateLimitedQuantizationMapFlagsNV rateLimitedDeltaFlags;
+
+    safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+        const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV* in_struct, PNextCopyState* copy_state = {},
+        bool copy_pnext = true);
+    safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+        const safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV& copy_src);
+    safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV& operator=(
+        const safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV& copy_src);
+    safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV();
+    ~safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV();
+    void initialize(const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV* copy_src, PNextCopyState* copy_state = {});
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV* ptr() {
+        return reinterpret_cast<VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV*>(this);
+    }
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const* ptr() const {
+        return reinterpret_cast<VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const*>(this);
+    }
+};
+struct safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV {
+    VkStructureType sType;
+    const void* pNext{};
+    VkBool32 rateLimited;
+
+    safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV(const VkVideoEncodeRateLimitedQuantizationMapInfoNV* in_struct,
+                                                       PNextCopyState* copy_state = {}, bool copy_pnext = true);
+    safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV(const safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV& copy_src);
+    safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV& operator=(
+        const safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV& copy_src);
+    safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV();
+    ~safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV();
+    void initialize(const VkVideoEncodeRateLimitedQuantizationMapInfoNV* in_struct, PNextCopyState* copy_state = {});
+    void initialize(const safe_VkVideoEncodeRateLimitedQuantizationMapInfoNV* copy_src, PNextCopyState* copy_state = {});
+    VkVideoEncodeRateLimitedQuantizationMapInfoNV* ptr() {
+        return reinterpret_cast<VkVideoEncodeRateLimitedQuantizationMapInfoNV*>(this);
+    }
+    VkVideoEncodeRateLimitedQuantizationMapInfoNV const* ptr() const {
+        return reinterpret_cast<VkVideoEncodeRateLimitedQuantizationMapInfoNV const*>(this);
     }
 };
 struct safe_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
