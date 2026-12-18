@@ -4470,6 +4470,8 @@ static inline const char* string_VkDriverId(VkDriverId input_value) {
             return "VK_DRIVER_ID_AURORA_BOREALIS";
         case VK_DRIVER_ID_MESA_DORAJI:
             return "VK_DRIVER_ID_MESA_DORAJI";
+        case VK_DRIVER_ID_MESA_ETNAVK:
+            return "VK_DRIVER_ID_MESA_ETNAVK";
         default:
             return "Unhandled VkDriverId";
     }
