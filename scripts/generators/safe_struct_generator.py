@@ -328,7 +328,10 @@ void *SafePnextCopy(const void *pNext, PNextCopyState* copy_state) {
             safe_name = self.convertName(struct.name)
             out.extend(guard_helper.add_guard(struct.protect))
             out.append(f'            case {struct.sType}:\n')
-            out.append(f'                safe_pNext = new {safe_name}(reinterpret_cast<const {struct.name} *>(pNext), copy_state, false);\n')
+            # The VkGraphicsPipelineCreateInfo constructor has 2 extra bools (uses_color_attachment and uses_depthstencil_attachment)
+            # We don't know them here, so need to assume pColorBlendState and pDepthStencilState are ignored and might be garbage
+            extra_args = 'false, false, ' if struct.name == 'VkGraphicsPipelineCreateInfo' else ''
+            out.append(f'                safe_pNext = new {safe_name}(reinterpret_cast<const {struct.name} *>(pNext), {extra_args}copy_state, false);\n')
             out.append('                break;\n')
         out.extend(guard_helper.add_guard(None))
 
