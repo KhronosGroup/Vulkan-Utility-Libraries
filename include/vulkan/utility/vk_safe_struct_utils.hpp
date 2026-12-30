@@ -32,33 +32,51 @@ char* SafeStringCopy(const char* in_string);
 template <typename Base, typename T>
 bool AddToPnext(Base& base, const T& data) {
     assert(base.ptr());  // All safe struct have a ptr() method. Prevent use with non-safe structs.
-    auto** prev = reinterpret_cast<VkBaseOutStructure**>(const_cast<void**>(&base.pNext));
-    auto* current = *prev;
+    VkBaseOutStructure base_structure{};
+    std::memcpy(&base_structure, &base, sizeof(VkBaseOutStructure));
+    void* prev = &base;
+    void* current = base_structure.pNext;
     while (current) {
-        if (data.sType == current->sType) {
+        VkBaseOutStructure current_structure{};
+        std::memcpy(&current_structure, current, sizeof(VkBaseOutStructure));
+        if (data.sType == current_structure.sType) {
             return false;
         }
-        prev = reinterpret_cast<VkBaseOutStructure**>(&current->pNext);
-        current = *prev;
+        prev = current;
+        current = current_structure.pNext;
     }
-    *prev = reinterpret_cast<VkBaseOutStructure*>(SafePnextCopy(&data));
+    VkBaseOutStructure prev_structure{};
+    std::memcpy(&prev_structure, prev, sizeof(VkBaseOutStructure));
+    prev_structure.pNext = static_cast<VkBaseOutStructure*>(SafePnextCopy(&data));
+    std::memcpy(prev, &prev_structure, sizeof(VkBaseOutStructure));
     return true;
 }
 
 template <typename Base>
 bool RemoveFromPnext(Base& base, VkStructureType t) {
     assert(base.ptr());  // All safe struct have a ptr() method. Prevent use with non-safe structs.
-    auto** prev = reinterpret_cast<VkBaseOutStructure**>(const_cast<void**>(&base.pNext));
-    auto* current = *prev;
+    VkBaseOutStructure base_structure{};
+    std::memcpy(&base_structure, &base, sizeof(VkBaseOutStructure));
+    void* prev = &base;
+    void* current = base_structure.pNext;
     while (current) {
-        if (t == current->sType) {
-            *prev = current->pNext;
-            current->pNext = nullptr;
+        VkBaseOutStructure current_structure{};
+        std::memcpy(&current_structure, current, sizeof(VkBaseOutStructure));
+        if (t == current_structure.sType) {
+            // Update the pnext of prev to skip over current and point to current's pNext
+            VkBaseOutStructure prev_structure{};
+            std::memcpy(&prev_structure, prev, sizeof(VkBaseOutStructure));
+            prev_structure.pNext = static_cast<VkBaseOutStructure*>(current_structure.pNext);
+            std::memcpy(prev, &prev_structure, sizeof(VkBaseOutStructure));
+
+            // Make sure FreePnextChain doesn't call down
+            current_structure.pNext = nullptr;
+            std::memcpy(current, &current_structure, sizeof(VkBaseOutStructure));
             FreePnextChain(current);
             return true;
         }
-        prev = reinterpret_cast<VkBaseOutStructure**>(&current->pNext);
-        current = *prev;
+        prev = current;
+        current = current_structure.pNext;
     }
     return false;
 }

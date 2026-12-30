@@ -653,31 +653,31 @@ VkResult vkuGetLayerSettingValues(VkuLayerSettingSet layerSettingSet, const char
 }
 
 const VkLayerSettingsCreateInfoEXT *vkuFindLayerSettingsCreateInfo(const VkInstanceCreateInfo *pCreateInfo) {
-    const VkBaseOutStructure *current = reinterpret_cast<const VkBaseOutStructure *>(pCreateInfo);
-    const VkLayerSettingsCreateInfoEXT *found = nullptr;
-    while (current) {
-        if (VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT == current->sType) {
-            found = reinterpret_cast<const VkLayerSettingsCreateInfoEXT *>(current);
-            current = nullptr;
-        } else {
-            current = current->pNext;
+    if (!pCreateInfo) return nullptr;
+    const void *next = pCreateInfo->pNext;
+    while (next) {
+        VkBaseOutStructure current{};
+        std::memcpy(&current, next, sizeof(VkBaseOutStructure));
+        if (VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT == current.sType) {
+            return reinterpret_cast<const VkLayerSettingsCreateInfoEXT *>(next);
         }
+        next = current.pNext;
     }
-    return found;
+    return nullptr;
 }
 
 const VkLayerSettingsCreateInfoEXT *vkuNextLayerSettingsCreateInfo(const VkLayerSettingsCreateInfoEXT *pCreateInfo) {
-    const VkBaseOutStructure *current = reinterpret_cast<const VkBaseOutStructure *>(pCreateInfo->pNext);
-    const VkLayerSettingsCreateInfoEXT *found = nullptr;
-    while (current) {
-        if (VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT == current->sType) {
-            found = reinterpret_cast<const VkLayerSettingsCreateInfoEXT *>(current);
-            current = nullptr;
-        } else {
-            current = current->pNext;
+    if (!pCreateInfo) return nullptr;
+    const void *next = pCreateInfo->pNext;
+    while (next) {
+        VkBaseOutStructure current{};
+        std::memcpy(&current, next, sizeof(VkBaseOutStructure));
+        if (VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT == current.sType) {
+            return reinterpret_cast<const VkLayerSettingsCreateInfoEXT *>(next);
         }
+        next = current.pNext;
     }
-    return found;
+    return nullptr;
 }
 
 static bool vkuHasSetting(uint32_t settingsCount, const char **pSettings, const char *searchedSettings) {

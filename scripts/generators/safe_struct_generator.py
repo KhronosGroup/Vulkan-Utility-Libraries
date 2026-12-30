@@ -298,13 +298,14 @@ class SafeStructOutputGenerator(BaseGenerator):
 // clang-format off
 void *SafePnextCopy(const void *pNext, PNextCopyState* copy_state) {
     void *first_pNext{};
-    VkBaseOutStructure *prev_pNext{};
+    void *prev_pNext{};
     void *safe_pNext{};
 
     while (pNext) {
-        const VkBaseOutStructure *header = reinterpret_cast<const VkBaseOutStructure *>(pNext);
+        VkBaseOutStructure header{};
+        std::memcpy(&header, pNext, sizeof(VkBaseOutStructure));
 
-        switch (header->sType) {
+        switch (header.sType) {
             // Add special-case code to copy beloved secret loader structs
             // Special-case Loader Instance Struct passed to/from layer in pNext chain
             case VK_STRUCTURE_TYPE_LOADER_INSTANCE_CREATE_INFO: {
@@ -342,14 +343,17 @@ void *SafePnextCopy(const void *pNext, PNextCopyState* copy_state) {
         if (!first_pNext) {
             first_pNext = safe_pNext;
         }
-        pNext = header->pNext;
+        pNext = header.pNext;
         // need to make sure pass through a private struct
         // https://github.com/KhronosGroup/Vulkan-Utility-Libraries/pull/385#issuecomment-4490691826
         if (prev_pNext) {
-            prev_pNext->pNext = (VkBaseOutStructure*)safe_pNext;
+            VkBaseOutStructure prev_pNext_structure{};
+            std::memcpy(&prev_pNext_structure, prev_pNext, sizeof(VkBaseOutStructure));
+            prev_pNext_structure.pNext = (VkBaseOutStructure*)safe_pNext;
+            std::memcpy(prev_pNext, &prev_pNext_structure, sizeof(VkBaseOutStructure));
         }
         if (safe_pNext) {
-            prev_pNext = (VkBaseOutStructure*)safe_pNext;
+            prev_pNext = safe_pNext;
         }
         safe_pNext = nullptr;
     }
@@ -362,12 +366,15 @@ void FreePnextChain(const void *pNext) {
     // for many structures where the pNext field is const.
     void *current = const_cast<void*>(pNext);
     while (current) {
-        auto header = reinterpret_cast<VkBaseOutStructure *>(current);
-        void *next = header->pNext;
-        // prevent destructors from recursing behind our backs.
-        header->pNext = nullptr;
+        VkBaseOutStructure header{};
+        std::memcpy(&header, current, sizeof(VkBaseOutStructure));
 
-        switch (header->sType) {
+        void *next = header.pNext;
+        // prevent destructors from recursing behind our backs.
+        header.pNext = nullptr;
+        std::memcpy(current, &header, sizeof(VkBaseOutStructure));
+
+        switch (header.sType) {
             // Special-case Loader Instance Struct passed to/from layer in pNext chain
         case VK_STRUCTURE_TYPE_LOADER_INSTANCE_CREATE_INFO:
             delete reinterpret_cast<VkLayerInstanceCreateInfo *>(current);
@@ -382,7 +389,7 @@ void FreePnextChain(const void *pNext) {
             safe_name = self.convertName(struct.name)
             out.extend(guard_helper.add_guard(struct.protect))
             out.append(f'        case {struct.sType}:\n')
-            out.append(f'            delete reinterpret_cast<{safe_name} *>(header);\n')
+            out.append(f'            delete reinterpret_cast<{safe_name} *>(current);\n')
             out.append('            break;\n')
         out.extend(guard_helper.add_guard(None))
 
