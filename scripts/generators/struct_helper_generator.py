@@ -40,6 +40,7 @@ class StructHelperOutputGenerator(BaseGenerator):
         out.append('''
 #pragma once
 #include <vulkan/vulkan.h>
+#include <cstring>
 
 // clang-format off
 
@@ -60,13 +61,14 @@ VkStructureType GetSType() {
 // Find an entry of the given type in the const pNext chain
 // returns nullptr if the entry is not found
 template <typename T> const T *FindStructInPNextChain(const void *next) {
-    const VkBaseOutStructure *current = reinterpret_cast<const VkBaseOutStructure *>(next);
     VkStructureType desired_sType = GetSType<T>();
-    while (current) {
-        if (desired_sType == current->sType) {
-            return reinterpret_cast<const T*>(current);
+    while(next){
+        VkBaseOutStructure current{};
+        std::memcpy(&current, next, sizeof(VkBaseOutStructure));
+        if (desired_sType == current.sType){
+            return reinterpret_cast<const T*>(next);
         }
-        current = current->pNext;
+        next = current.pNext;
     }
     return nullptr;
 }
@@ -74,26 +76,28 @@ template <typename T> const T *FindStructInPNextChain(const void *next) {
 // Find an entry of the given type in the non-const pNext chain
 // returns nullptr if the entry is not found
 template <typename T> T *FindStructInPNextChain(void *next) {
-    VkBaseOutStructure *current = reinterpret_cast<VkBaseOutStructure *>(next);
     VkStructureType desired_sType = GetSType<T>();
-    while (current) {
-        if (desired_sType == current->sType) {
-            return reinterpret_cast<T*>(current);
+    while(next){
+        VkBaseOutStructure current{};
+        std::memcpy(&current, next, sizeof(VkBaseOutStructure));
+        if (desired_sType == current.sType){
+            return reinterpret_cast<T*>(next);
         }
-        current = current->pNext;
+        next = current.pNext;
     }
     return nullptr;
 }
 
 // Find last element of pNext chain
 inline VkBaseOutStructure *FindLastStructInPNextChain(void *next) {
-    auto *current = reinterpret_cast<VkBaseOutStructure *>(next);
-    auto *prev = current;
-    while (current) {
-        prev = current;
-        current = reinterpret_cast<VkBaseOutStructure *>(current->pNext);
+    void* prev = next;
+    while(next){
+        VkBaseOutStructure current{};
+        std::memcpy(&current, next, sizeof(VkBaseOutStructure));
+        prev = next;
+        next = current.pNext;
     }
-    return prev;
+    return reinterpret_cast<VkBaseOutStructure *>(prev);
 }
 
 // Init the header of an sType struct

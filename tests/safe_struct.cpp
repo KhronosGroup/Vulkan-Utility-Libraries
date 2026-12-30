@@ -350,3 +350,14 @@ TEST(safe_struct, multisample_sample_mask_64) {
     assigned_ms_ci = safe_ms_ci;
     ASSERT_EQ(sample_mask[1], assigned_ms_ci.pSampleMask[1]);
 }
+
+TEST(safe_struct, strict_aliasing) {
+    VkPhysicalDeviceVulkan12Features features12{};
+    features12.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES;
+
+    vku::safe_VkPhysicalDeviceFeatures2 original;
+    vku::AddToPnext(original, features12);
+
+    vku::safe_VkPhysicalDeviceFeatures2 copy{original};
+    ASSERT_TRUE(copy.pNext != nullptr);
+}
