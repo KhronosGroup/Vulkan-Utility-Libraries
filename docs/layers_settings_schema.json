@@ -2003,6 +2003,11 @@
         "file_format_version": {
             "$ref": "#/definitions/version"
         },
+        "schema_validated": {
+            "description": "Whether the manifest was validated against this schema at build time. When 'true', tools such as Vulkan Configurator may skip validating the manifest when loading it. When missing, the default value is 'false'.",
+            "type": "boolean",
+            "default": false
+        },
         "ICD": {
             "description": "The driver (ICD) manifest node, used by the Vulkan Loader. It is not specified by this schema, which only covers layer manifests.",
             "type": "object",
